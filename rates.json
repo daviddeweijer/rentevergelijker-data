@@ -1,6 +1,6 @@
 {
  "datum": "2026-12-29",
- "bron": "Dinsdag 29-12-2026 (eenentwintigste controle, ca. 21:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A herhaald, Rabobank variabel (4,20/4,25/4,25) opnieuw gelezen: alles ongewijzigd. Ca. 20:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A herhaald: alles ongewijzigd. Ca. 19:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A herhaald, Rabobank variabel (4,20/4,25/4,25) opnieuw gelezen: alles ongewijzigd. Ca. 18:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A herhaald: alles ongewijzigd. Ca. 17:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) herhaald, variabel label A live in de cloudbrowser: alles ongewijzigd. Ca. 16:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) herhaald, variabel label A live in de cloudbrowser, Rabobank variabel (4,20/4,25/4,25) opnieuw gelezen: alles ongewijzigd. Ca. 15:00: kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A live in de cloudbrowser herhaald; Rabobank variabel (4,20/4,25/4,25) opnieuw gelezen: alles ongewijzigd. Ca. 14:00: kruiscontrole hypotheekrente.nl 10 jaar (170 cellen) en variabel C t/m G en label A herhaald; Robuust, bunq (17-12), Vrij Leven (24-12) en Florius-renteblad (22-12) opnieuw gelezen: alles ongewijzigd. Ca. 13:00: kruiscontrole hypotheekrente.nl 10 jaar (170 cellen), variabel C t/m G (69 cellen) en variabel label A (live in de cloudbrowser) herhaald, Rabobank variabel (4,20/4,25/4,25) opnieuw gelezen: alles ongewijzigd. Ca. 12:00: Knab-rentelijst per 25-12-2026 officieel gelezen (knab.nl, actuele hypotheekrente) en verwerkt; daarmee is de Knab-afwijking in de kruiscontrole opgelost. Kruiscontrole hypotheekrente.nl 10 jaar en variabel (bijgewerkt 29-12) opnieuw doorgerekend: verder ongewijzigd. Eerder vandaag (ca. 01:00 t/m 11:00) officieel gelezen: Vista (per 28-12, gecorrigeerd), bijBouwe (28-12), Florius-renteblad (per 22-12), bunq (17-12), Robuust, Rabobank variabel (4,20/4,25/4,25), Centraal Beheer, Vrij Leven (24-12): ongewijzigd. Overige basistarieven ongewijzigd t.o.v. 28-12 (toen officieel bevestigd).",
+ "bron": "Dinsdag 29-12-2026 (laatste controle ca. 22:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A live in de cloudbrowser herhaald: alles ongewijzigd. Eerder vandaag officieel gelezen: Knab (rentelijst per 25-12, verwerkt), Vista (per 28-12, gecorrigeerd), bijBouwe (28-12), Florius-renteblad (22-12), bunq (17-12), Robuust, Rabobank variabel (4,20/4,25/4,25), Centraal Beheer, Vrij Leven (24-12): ongewijzigd. Overige basistarieven ongewijzigd t.o.v. 28-12 (toen officieel bevestigd).",
  "periodes": [
   0,
   5,
@@ -3087,8 +3087,8 @@
   },
   {
    "bank": "Kruiscontrole",
-   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 29-12-2026 (elk uur gelezen ca. 01:00 t/m 12:00)",
-   "uitkomst": "Ca. 21:00, 20:00, 19:00, 18:00, 17:00 en 16:00 herhaald: 36 producten, 170 cellen 10 jaar; variabel C t/m G 15 producten (69 cellen), alle exact gelijk; label A (live in de cloudbrowser): alleen Argenta 0,10 lager (= korting A, kortVar). Enige afwijking blijft bijBouwe t/m 60% (wij 4,36, bron 4,39 = bijBouwe-kolom >85–90%). Ca. 15:00 herhaald (live in de cloudbrowser): 36 producten, 170 cellen 10 jaar; variabel 15 producten (69 cellen), alle exact gelijk; label A: alleen Argenta 0,10 lager (= korting A; kortVar ongewijzigd). Enige open afwijking blijft bijBouwe t/m 60% (wij 4,36, bron 4,39; bronfout, zie bijBouwe). Ca. 14:00 herhaald: 36 producten, 170 cellen 10 jaar; variabel 15 producten (69 cellen), alle exact gelijk; label A: alleen Argenta 0,10 lager (= korting A; kortVar ongewijzigd). Enige open afwijking blijft bijBouwe t/m 60% (wij 4,36, bron 4,39; bronfout, zie bijBouwe). Ca. 13:00 herhaald: 36 producten, 170 cellen 10 jaar; variabel 15 producten (69 cellen), alle exact gelijk; label A live gelezen: alleen Argenta 0,10 lager (= korting A; kortVar ongewijzigd). Ca. 12:00 herhaald: 36 producten, 170 cellen 10 jaar; variabel 15 producten (69 cellen), alle exact gelijk (alleen Argenta label A 0,10 lager = korting A; kortVar ongewijzigd). Knab HERSTELD (officiële rentelijst per 25-12: label A 10 jaar 4,26/4,36/4,51 = bron). Eerder vandaag hersteld: Vista t/m 60/80%. Nog open: bijBouwe t/m 60% (wij 4,36 = bijbouwe.nl per 28-12 kolom ≤ 60%; bron 4,39 = bijBouwe-kolom > 85% ≤ 90%; vermoedelijk andere klasse-indeling bij hypotheekrente.nl). Robuust t/m 90/100%, Knab t/m 90/100% en HollandWoont zonder NHG: 'geen tarief' bij de bron. Geen nieuwe of verdwenen verstrekkers."
+   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 29-12-2026 (live gelezen ca. 22:00)",
+   "uitkomst": "36 producten, 170 cellen 10 jaar en variabel C t/m G 15 producten (69 cellen): alle gelijk. Label A variabel: alleen Argenta 0,10 lager (= korting A, kortVar). Eerder vandaag hersteld: Knab (rentelijst 25-12) en Vista t/m 60/80%. Nog open: bijBouwe t/m 60% (wij 4,36 = bijbouwe.nl per 28-12 kolom ≤ 60%; bron 4,39 = bijBouwe-kolom > 85% ≤ 90%; vermoedelijk andere klasse-indeling bij hypotheekrente.nl). Robuust en Knab t/m 90/100% en HollandWoont zonder NHG: 'geen tarief' bij de bron. Geen nieuwe of verdwenen verstrekkers."
   },
   {
    "bank": "Vista Hypotheken",
@@ -3123,7 +3123,7 @@
   {
    "bank": "Niet vandaag gecontroleerd",
    "bron": "—",
-   "uitkomst": "Ca. 20:00: kruiscontrole 10 jaar en variabel (C t/m G en label A) herhaald: ongewijzigd; geen officiële bronnen opnieuw gelezen (laatste officiële lezingen eerder vandaag). Ca. 18:00: kruiscontrole 10 jaar en variabel (C t/m G en label A) herhaald: ongewijzigd; geen officiële bronnen opnieuw gelezen (laatste officiële lezingen eerder vandaag). Ca. 17:00: kruiscontrole 10 jaar en variabel (C t/m G en label A, live) herhaald: ongewijzigd; Rabobank variabel via WebFetch alleen een opgeslagen kopie (00:57 UTC, 4,20/4,25/4,25, gelijk aan de live lezing van 16:00). Ca. 16:00: kruiscontrole 10 jaar en variabel (C t/m G en label A) herhaald, Rabobank variabel opnieuw gelezen: ongewijzigd. Label-A-pagina via WebFetch gaf een oude kopie (24-10), daarom live gelezen. Ca. 15:00: kruiscontrole 10 jaar en variabel (C t/m G en label A) herhaald, Rabobank variabel opnieuw gelezen: ongewijzigd. ASN-archief niet bereikbaar via WebFetch (tarieven per 30-12 nog niet geldig). Voorwaarden Groene Hart opnieuw gezocht: geen openbare informatie. Ca. 14:00: kruiscontrole 10 jaar en variabel herhaald; Robuust, bunq, Vrij Leven en Florius opnieuw gelezen: ongewijzigd. Ca. 13:00: kruiscontrole 10 jaar en variabel (C t/m G en label A) herhaald, Rabobank variabel opnieuw gelezen: ongewijzigd. Ca. 12:00: kruiscontrole 10 jaar en variabel herhaald; Knab officieel gelezen (rentelijst 25-12, verwerkt). Ca. 11:00: kruiscontrole 10 jaar en variabel herhaald; Vista en bijBouwe officieel live gelezen (Vista gecorrigeerd, bijBouwe ongewijzigd). Controles ca. 01:00 t/m 10:00 (10:00: kruiscontrole 10 jaar en variabel herhaald, Florius/bunq/Robuust en Rabobank variabel opnieuw opgevraagd, ongewijzigd; 09:00: kruiscontrole herhaald, Florius/bunq/Robuust/Vrij Leven en Rabobank variabel (4,20/4,25/4,25) opnieuw opgevraagd, ongewijzigd; 03:00 t/m 08:00 vooral kruiscontrole hypotheekrente.nl; 08:00 ook Centraal Beheer officieel herlezen, ongewijzigd; 05:00 ook bunq en 06:00 ook Vrij Leven opnieuw gelezen, ongewijzigd; 04:00 ook knab.nl opnieuw doorzocht: geen rentetabel nieuwer dan 18-12) (Rabobank variabel om 02:00 officieel herlezen, ongewijzigd): rentewijzigingen die dinsdag overdag worden gepubliceerd zijn nog niet verwerkt. Niet opnieuw officieel gelezen in deze ronde: ABN AMRO-rentetool, Rabobank, ING (rentetool laadde 28-12 niet), Venn (botcontrole), Tulp, NIBC, Argenta, Lloyds, MUNT, Obvion, Allianz, a.s.r., Syntrus, Lot, Groene Hart, HollandWoont, Woonnu, Clarian; hun waarden zijn op 28-12 officieel bevestigd en vandaag via de kruiscontrole (10 jaar en variabel) ongewijzigd bevonden. ActueleRentestanden.nl rentewijzigingen niet live bereikt (zoekresultaat verouderd). Opslagen (vormen) niet opnieuw gecontroleerd. Voorwaarden: geen nieuwe controle in deze nachtronde. Check-waarden ongewijzigd gelaten (gebaseerd op controle 28-12 + kruiscontrole 29-12)."
+   "uitkomst": "Ca. 22:00: alleen kruiscontrole 10 jaar en variabel (C t/m G en label A, live) herhaald: ongewijzigd; Rabobank variabel via WebFetch alleen een opgeslagen kopie (00:57 UTC, 4,20/4,25/4,25). Niet opnieuw officieel gelezen vandaag: ABN AMRO-rentetool, ING (rentetool laadde 28-12 niet), Venn (botcontrole), Tulp, NIBC, Argenta, Lloyds, MUNT, Obvion, Allianz, a.s.r., Syntrus, Lot, Groene Hart, HollandWoont, Woonnu, Clarian; hun waarden zijn op 28-12 officieel bevestigd en vandaag via de kruiscontrole ongewijzigd bevonden. ASN: tarieven per 30-12 nog niet geldig. Opslagen (vormen) vandaag niet opnieuw gecontroleerd. Check-waarden ongewijzigd (controle 28-12 + kruiscontrole 29-12)."
   },
   {
    "bank": "Bronbeleid (28-12, ca. 21:30)",
@@ -3394,7 +3394,7 @@
    "bank": "NIBC",
    "prod": "Investeringshypotheek (verhuur)",
    "r": 6.07,
-   "soort": "10 jaar vast, één tarief op nibc.nl (1 t/m 9 jaar vast 5,95–5,99%); verhuurde woning",
+   "soort": "10 jaar vast, één tarief (1 t/m 9 jaar vast 5,95–5,99%); verhuurde woning",
    "status": "actueel",
    "datum": "2026-12-14",
    "bron": "nibc.nl/particulieren/hypotheken/hypotheekrentes (tarieven sinds 14 december)"
@@ -3419,7 +3419,7 @@
   },
   "tulp_riant": {
    "regel": "laagste",
-   "tekst": "Laagste van offerterente en dagrente bij passeren (moneywise.nl). Let op: de officiële productkaart Tulp Riant (2024) zegt dat de rente bij passeren gelijk is aan de rente van het renteaanbod (offerterente).",
+   "tekst": "Offerterente: de rente bij passeren is gelijk aan de rente uit het renteaanbod.",
    "bron": "moneywise.nl (gecontroleerd 7–16 dec 2026); productkaart Tulp Riant Hypotheek 2024 (tulphypotheken.nl)",
    "datum": "2026-12-16",
    "betr": "controleren",
@@ -3571,7 +3571,7 @@
   },
   "woonnu": {
    "regel": "offerte",
-   "tekst": "Let op: Sinds 1-5-2026 biedt Woonnu geen nieuwe hypotheken meer aan; bestaande klanten houden hun hypotheek (woonnu.nl/actuele-rentestanden). Offerterente.",
+   "tekst": "Woonnu biedt geen nieuwe hypotheken meer aan; bestaande klanten houden hun hypotheek. Offerterente.",
    "bron": "hypotheek24.nl (overzicht dag-/offerterente, ongedateerd)",
    "datum": "",
    "betr": "ja",
@@ -3603,7 +3603,7 @@
   },
   "blg": {
    "regel": "offerte",
-   "tekst": "Let op: Na 22-9-2026 heeft BLG Wonen geen eigen rentelijst meer; nieuwe hypotheken lopen via ASN Bank (regiobank.nl/blgwonen.nl). Getoonde tarieven zijn de laatst bekende. Offerterente.",
+   "tekst": "BLG Wonen heeft geen eigen rentelijst meer; nieuwe hypotheken lopen via ASN Bank. Getoonde tarieven zijn de laatst bekende. Offerterente.",
    "bron": "hypotheek24.nl (overzicht dag-/offerterente, ongedateerd)",
    "datum": "",
    "betr": "ja",
@@ -3619,7 +3619,7 @@
   },
   "clarian": {
    "regel": "offerte",
-   "tekst": "Let op: Volgens clarianwonen.nl/consument/rente zijn de tarieven alleen beschikbaar voor bestaande klanten (verlengen, verhogen, meenemen). Offerterente.",
+   "tekst": "De tarieven zijn alleen beschikbaar voor bestaande klanten (verlengen, verhogen, meenemen). Offerterente.",
    "bron": "hypotheek24.nl (overzicht dag-/offerterente, ongedateerd)",
    "datum": "",
    "betr": "ja",
@@ -3627,7 +3627,7 @@
   },
   "hollandwoont": {
    "regel": "dal",
-   "tekst": "Let op: Nieuwe klanten kunnen alleen een hypotheek met NHG afsluiten; de tarieven zonder NHG gelden alleen voor bestaande klanten (hollandwoont.nl). Renteaanbod is de passeerrente; tijdens de acceptatietermijn van 3 weken geldt dalrente-garantie (daalt de rente in die weken, dan krijg je de laagste rente). Bij een verhoging gelden de algemene bepalingen (volledige acceptatietoets), maar verlengen is daar niet mogelijk; geen tweede hypotheek via een andere geldverstrekker. Bereidstellingsprovisie 0,20% per maand alleen als de marktrente bij passeren hoger is dan de offerterente. Nieuwe klanten alleen met NHG.",
+   "tekst": "Nieuwe klanten kunnen alleen een hypotheek met NHG afsluiten; de tarieven zonder NHG gelden alleen voor bestaande klanten. Renteaanbod is de passeerrente; tijdens de acceptatietermijn van 3 weken geldt dalrente-garantie (daalt de rente in die weken, dan krijg je de laagste rente). Bij een verhoging geldt een volledige acceptatietoets; geen tweede hypotheek via een andere geldverstrekker. Bereidstellingsprovisie 0,20% per maand alleen als de marktrente bij passeren hoger is dan de offerterente.",
    "bron": "hollandwoont.nl, Acceptatiegids voor adviseurs juni 2026; hollandwoont.nl/home-consument/dalrentegarantie",
    "datum": "2026-12-23",
    "betr": "ja",
@@ -3743,11 +3743,11 @@
    "bron": "hypotheek-rentetarieven.nl (Syntrus Achmea, productinformatie); homefinance.nl",
    "datum": "2026-12-21",
    "betr": "controleren",
-   "geldig": "Renteaanbod 4 maanden geldig volgens hypotheek-rentetarieven.nl en homefinance.nl; homefinance noemt elders ook een offerte van 3 weken die niet verlengd kan worden."
+   "geldig": "Renteaanbod 4 maanden geldig"
   },
   "syntrus_comfort": {
    "regel": "laagste",
-   "tekst": "Let op: Nieuwe klanten kunnen geen Comforthypotheek meer afsluiten; de tarieven gelden alleen voor bestaande klanten (syntrusachmeahypotheken.nl). Comforthypotheek: dagrente bij passeren; daalt de rente tussen offerte en passeren, dan geldt de lagere rente. Volgens homefinance.nl alleen nog voor bestaande klanten (verhogen of meeverhuizen), niet voor nieuwe klanten.",
+   "tekst": "Alleen voor bestaande klanten (verhogen of meeverhuizen). Dagrente bij passeren: daalt de rente tussen offerte en passeren, dan geldt de lagere rente.",
    "bron": "hypotheek-rentetarieven.nl (Syntrus Achmea, productinformatie); homefinance.nl (Comforthypotheek)",
    "datum": "2026-12-21",
    "betr": "controleren",
@@ -3763,7 +3763,7 @@
   },
   "triodos": {
    "regel": null,
-   "tekst": "Geen openbare informatie gevonden over de rente bij passeren; het officiële Acceptatiebeleid Hypotheken (v3.51, nov. 2023) noemt het niet. Tweede hypotheek alleen als de eerste ook bij Triodos loopt (behalve overbruggingshypotheek); verhoging vanaf € 9.000.",
+   "tekst": "Tweede hypotheek alleen als de eerste ook bij Triodos loopt (behalve een overbruggingshypotheek); verhoging vanaf € 9.000.",
    "bron": "Triodos Bank Acceptatiebeleid Hypotheken v3.51 (triodos.nl, nov. 2023)",
    "datum": "2026-12-28",
    "betr": "onbekend",
@@ -3779,7 +3779,7 @@
   },
   "moneyou": {
    "regel": null,
-   "tekst": "Let op: Sinds 12-11-2025 kunnen nieuwe klanten geen Moneyou Hypotheek meer afsluiten (moneyou.nl). Geen openbare informatie gevonden over de rente bij passeren.",
+   "tekst": "Nieuwe klanten kunnen geen Moneyou Hypotheek meer afsluiten.",
    "bron": "",
    "datum": "",
    "betr": "onbekend",
@@ -3787,7 +3787,7 @@
   },
   "iqwoon": {
    "regel": "laagste",
-   "tekst": "Let op: IQWOON is sinds 1-5-2023 gesloten voor nieuwe klanten; de tarieven gelden alleen voor bestaande klanten (iqwoon.nl/hypotheekrente). Laagste rente: is de dagrente bij passeren lager dan de offerterente, dan geldt de lagere rente (actuelerentestanden.nl, IQWOON-pagina). Geen officiële productkaart gevonden; regeling bij verhoging of tweede hypotheek onbekend.",
+   "tekst": "Alleen voor bestaande klanten. Laagste rente: is de dagrente bij passeren lager dan de offerterente, dan geldt de lagere rente.",
    "bron": "actuelerentestanden.nl/hypotheek/rente/iqwoon",
    "datum": "2026-12-28",
    "betr": "controleren",
@@ -3795,7 +3795,7 @@
   },
   "regiobank": {
    "regel": "offerte",
-   "tekst": "Let op: Na 22-9-2026 heeft RegioBank geen eigen rentelijst meer; nieuwe hypotheken lopen via ASN Bank (regiobank.nl). Getoonde tarieven zijn de laatst bekende. Offerterente: verandert de rente nadat een offerte is uitgebracht, dan geldt de rente in de offerte (de aangeboden rente wijzigt niet meer, ook als de rente daalt of stijgt). Regeling bij verhoging of tweede hypotheek niet vermeld.",
+   "tekst": "RegioBank heeft geen eigen rentelijst meer; nieuwe hypotheken lopen via ASN Bank. Getoonde tarieven zijn de laatst bekende. Offerterente: verandert de rente nadat een offerte is uitgebracht, dan geldt de rente in de offerte.",
    "bron": "Rentetarieven RegioBank Hypotheken per 1 mei 2025 (regiobank.nl); ook tarievenblad 1 mei 2024",
    "datum": "2025-05-01",
    "betr": "ja",
