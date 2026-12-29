@@ -1,6 +1,6 @@
 {
  "datum": "2026-12-29",
- "bron": "Dinsdag 29-12-2026 (laatste controle ca. 22:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A live in de cloudbrowser herhaald: alles ongewijzigd. Eerder vandaag officieel gelezen: Knab (rentelijst per 25-12, verwerkt), Vista (per 28-12, gecorrigeerd), bijBouwe (28-12), Florius-renteblad (22-12), bunq (17-12), Robuust, Rabobank variabel (4,20/4,25/4,25), Centraal Beheer, Vrij Leven (24-12): ongewijzigd. Overige basistarieven ongewijzigd t.o.v. 28-12 (toen officieel bevestigd).",
+ "bron": "Dinsdag 29-12-2026 (laatste controle ca. 23:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G (69 cellen) en label A opnieuw gelezen (10 jaar live in de cloudbrowser): alles ongewijzigd. Eerder vandaag officieel gelezen: Knab (rentelijst per 25-12, verwerkt), Vista (per 28-12, gecorrigeerd), bijBouwe (28-12), Florius-renteblad (22-12), bunq (17-12), Robuust, Rabobank variabel (4,20/4,25/4,25), Centraal Beheer, Vrij Leven (24-12): ongewijzigd. Overige basistarieven ongewijzigd t.o.v. 28-12 (toen officieel bevestigd).",
  "periodes": [
   0,
   5,
@@ -3087,8 +3087,8 @@
   },
   {
    "bank": "Kruiscontrole",
-   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 29-12-2026 (live gelezen ca. 22:00)",
-   "uitkomst": "36 producten, 170 cellen 10 jaar en variabel C t/m G 15 producten (69 cellen): alle gelijk. Label A variabel: alleen Argenta 0,10 lager (= korting A, kortVar). Eerder vandaag hersteld: Knab (rentelijst 25-12) en Vista t/m 60/80%. Nog open: bijBouwe t/m 60% (wij 4,36 = bijbouwe.nl per 28-12 kolom ≤ 60%; bron 4,39 = bijBouwe-kolom > 85% ≤ 90%; vermoedelijk andere klasse-indeling bij hypotheekrente.nl). Robuust en Knab t/m 90/100% en HollandWoont zonder NHG: 'geen tarief' bij de bron. Geen nieuwe of verdwenen verstrekkers."
+   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 29-12-2026 (gelezen ca. 23:00)",
+   "uitkomst": "36 producten, 170 cellen 10 jaar: alle gelijk behalve bijBouwe t/m 60% (4,36 vs 4,39; bekende kolomafwijking, officiële bijBouwe-tabel gaat voor). Variabel C t/m G 15 producten: alle gelijk. Label A variabel: alleen Argenta 0,10 lager (= korting A, kortVar)."
   },
   {
    "bank": "Vista Hypotheken",
@@ -3123,7 +3123,7 @@
   {
    "bank": "Niet vandaag gecontroleerd",
    "bron": "—",
-   "uitkomst": "Ca. 22:00: alleen kruiscontrole 10 jaar en variabel (C t/m G en label A, live) herhaald: ongewijzigd; Rabobank variabel via WebFetch alleen een opgeslagen kopie (00:57 UTC, 4,20/4,25/4,25). Niet opnieuw officieel gelezen vandaag: ABN AMRO-rentetool, ING (rentetool laadde 28-12 niet), Venn (botcontrole), Tulp, NIBC, Argenta, Lloyds, MUNT, Obvion, Allianz, a.s.r., Syntrus, Lot, Groene Hart, HollandWoont, Woonnu, Clarian; hun waarden zijn op 28-12 officieel bevestigd en vandaag via de kruiscontrole ongewijzigd bevonden. ASN: tarieven per 30-12 nog niet geldig. Opslagen (vormen) vandaag niet opnieuw gecontroleerd. Check-waarden ongewijzigd (controle 28-12 + kruiscontrole 29-12)."
+   "uitkomst": "Ca. 23:00: alleen kruiscontrole 10 jaar en variabel (C t/m G en label A, live) herhaald: ongewijzigd; Rabobank variabel via WebFetch alleen een opgeslagen kopie (00:57 UTC, 4,20/4,25/4,25). Niet opnieuw officieel gelezen vandaag: ABN AMRO-rentetool, ING (rentetool laadde 28-12 niet), Venn (botcontrole), Tulp, NIBC, Argenta, Lloyds, MUNT, Obvion, Allianz, a.s.r., Syntrus, Lot, Groene Hart, HollandWoont, Woonnu, Clarian; hun waarden zijn op 28-12 officieel bevestigd en vandaag via de kruiscontrole ongewijzigd bevonden. ASN: tarieven per 30-12 nog niet geldig. Opslagen (vormen) vandaag niet opnieuw gecontroleerd. Check-waarden ongewijzigd (controle 28-12 + kruiscontrole 29-12)."
   },
   {
    "bank": "Bronbeleid (28-12, ca. 21:30)",
