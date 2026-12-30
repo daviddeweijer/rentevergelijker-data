@@ -1,6 +1,6 @@
 {
  "datum": "2026-12-30",
- "bron": "Woensdag 30-12-2026 (ca. 05:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A opnieuw live gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Florius (22-12), Robuust, bunq (17-12) en Vrij Leven (24-12) ongewijzigd. Geen tariefwijzigingen.",
+ "bron": "Woensdag 30-12-2026 (ca. 06:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A opnieuw gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Florius (22-12), Robuust, bunq (17-12) en Vrij Leven (24-12) ongewijzigd. Geen tariefwijzigingen.",
  "periodes": [
   0,
   5,
@@ -3081,6 +3081,11 @@
  },
  "controle": [
   {
+   "bank": "GitHub",
+   "bron": "add_repo/clone",
+   "uitkomst": "add_repo niet beschikbaar in deze sessie (hulpmiddel niet gevonden). Clone (alleen lezen) lukte; push geweigerd: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set, so the proxy will not inject a credential for it.' / 'fatal: unable to access ... The requested URL returned error: 403'"
+  },
+  {
    "bank": "Venn Hypotheken",
    "bron": "hypotheekrente.nl/banken/venn-hypotheken (bijgewerkt 30-12-2026, gelezen ca. 01:00); vennhypotheken.nl/rente gaf een Cloudflare-botcontrole (niet omzeild)",
    "uitkomst": "Basistarieven bijgewerkt (Venn: rente niet afhankelijk van energielabel). 5 jaar NHG/60/80/90/100: 4,29/4,24/4,26/4,28/4,31 → 4,32/4,32/4,35/4,36/4,38; 10 jaar: 4,32/4,24/4,26/4,27/4,29 → 4,32/4,32/4,34/4,35/4,37; 20 jaar: 4,45/4,38/4,40/4,42/4,48 → 4,45/4,45/4,47/4,48/4,50; 30 jaar: 4,79/4,48/4,50/4,51/4,57 → 4,79/4,59/4,61/4,62/4,64. Klassen 50=60, 70=80. Niet officieel bevestigd: check 'deels'."
@@ -3097,18 +3102,18 @@
   },
   {
    "bank": "Kruiscontrole",
-   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (live gelezen ca. 05:00)",
+   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (gelezen ca. 06:00)",
    "uitkomst": "10 jaar: 36 producten, 170 cellen; enige afwijking bijBouwe t/m 60% (mijn 4,36 vs bron 4,39; bekende kolomafwijking, officiële bijBouwe-tabel van 28-12 gaat voor; open). Variabel C t/m G: 15 producten, alle cellen gelijk; label A: alleen Argenta 0,10 lager (labelkorting op variabel, staat in kortVar)."
   },
   {
    "bank": "ASN Bank, Florius, Robuust, bunq, Vrij Leven",
-   "bron": "asnbank.nl hypotheekrente-archief (30-12 ca. 05:00); renteblad Florius per 22-12-2026; robuusthypotheken.nl/home/rentes; mortgages.bunq.com (per 17-12-2026); vrijlevenhypotheek.nl/actuele-rentes (24-12-2026)",
+   "bron": "asnbank.nl hypotheekrente-archief (cloudbrowser, 30-12 ca. 06:00); renteblad Florius per 22-12-2026; robuusthypotheken.nl/home/rentes; mortgages.bunq.com (per 17-12-2026); vrijlevenhypotheek.nl/actuele-rentes (24-12-2026); Florius/Robuust/bunq/Vrij Leven via WebFetch-kopie van 29-12",
    "uitkomst": "Geen nieuwer ASN-tarievenblad dan per 30-12 (al verwerkt). Florius, Robuust, bunq en Vrij Leven: alle gelezen cellen en overbruggingsrentes (5,00 / 4,90 / 4,90 / 5,10) gelijk aan het bestand."
   },
   {
    "bank": "Niet opnieuw gecontroleerd",
    "bron": "—",
-   "uitkomst": "Deze ronde (30-12 ca. 05:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
+   "uitkomst": "Deze ronde (30-12 ca. 06:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
   },
   {
    "bank": "Geen variabele rente voor nieuwe klanten (annuïteit)",
@@ -3123,7 +3128,7 @@
   {
    "bank": "Voorwaarden rente bij passeren",
    "bron": "Productkaart Tulp Riant Hypotheek 2024 (tulphypotheken.nl); Knab Hypotheek Acceptatiegids 07-09-2026; Productkaart Merius Hypotheken 2021_01; Acceptatiegids Robuust juni 2026; Rentetarieven RegioBank Hypotheken per 1 mei 2025 (regiobank.nl)",
-   "uitkomst": "30-12 (03:00): Groene Hart opnieuw gezocht: geen openbare regeling gevonden, regel blijft leeg. Stand: bevestigd uit officiële bron: Knab \"offerte\" (acceptatiegids 07-09-2026), Robuust \"dal\" (acceptatiegids juni 2026), HollandWoont \"dal\" (acceptatiegids juni 2026), RegioBank \"offerte\" (tarievenblad 1-5-2025). Nog \"controleren\": MUNT (alleen Kifid 2022), Merius (productkaart 2021), Tulp Riant (productkaart 2024 zegt offerterente, moneywise.nl laagste), IQWOON, Syntrus Basis/Comfort, Hypotrust Woon Bewust/Elan Plus. Onbekend (geen bron gevonden): Groene Hart, Triodos, Orange Credit, Moneyou."
+   "uitkomst": "30-12 (06:00): MUNT opnieuw gezocht: geen nieuwere officiële bron dan de Kifid-uitspraak 2022 (laagste van offerte- en dagrente), betr blijft \"controleren\". 30-12 (03:00): Groene Hart: geen openbare regeling gevonden, regel blijft leeg. Stand: bevestigd uit officiële bron: Knab \"offerte\" (acceptatiegids 07-09-2026), Robuust \"dal\" (acceptatiegids juni 2026), HollandWoont \"dal\" (acceptatiegids juni 2026), RegioBank \"offerte\" (tarievenblad 1-5-2025). Nog \"controleren\": MUNT (alleen Kifid 2022), Merius (productkaart 2021), Tulp Riant (productkaart 2024 zegt offerterente, moneywise.nl laagste), IQWOON, Syntrus Basis/Comfort, Hypotrust Woon Bewust/Elan Plus. Onbekend (geen bron gevonden): Groene Hart, Triodos, Orange Credit, Moneyou."
   }
  ],
  "overbrugging": {
