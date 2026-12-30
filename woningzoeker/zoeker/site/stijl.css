@@ -47,7 +47,7 @@ summary{cursor:pointer;font-weight:700;color:var(--kop);padding:12px 0}details{m
 .card>summary{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:0;list-style:none}
 .card>summary::-webkit-details-marker{display:none}
 .card>summary h2{margin:0}.card>summary span{font-weight:400;font-size:14px;color:var(--mut);margin-right:auto}
-.card>summary::after{content:'Aanpassen';background:var(--panel);border-radius:12px;padding:8px 16px;min-height:44px;line-height:28px}
+.card>summary::after{content:'Aanpassen';background:var(--panel);border-radius:12px;padding:8px 16px;line-height:28px}
 .card[open]>summary::after{content:'Inklappen'}.card>.note{margin-top:8px}details.card{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips:empty{display:none}
 .chips button{border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;min-height:36px;cursor:pointer}
@@ -78,6 +78,6 @@ ul.w h3{margin:0;font-size:19px}ul.w p{margin:2px 0 0}
 .meer{margin-top:16px}
 .eigen li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .knoppen{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:600px){.wrap{padding:0 12px}.hero{padding:20px 16px;border-radius:22px}.card{padding:16px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.breed,.fg>.f:first-child{grid-column:1/-1}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:10px 12px}.wrap{padding:0 12px}.hero{padding:20px 16px;border-radius:22px}.card{padding:16px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f.breed,.fg>.f:first-child{grid-column:1/-1}
  ul.w li,ul.w li.foto{grid-template-columns:minmax(0,1fr);padding:14px 2px}ul.w img{width:100%}.prijs{text-align:left}.panel .x{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
