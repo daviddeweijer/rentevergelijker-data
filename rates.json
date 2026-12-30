@@ -1,6 +1,6 @@
 {
  "datum": "2026-12-30",
- "bron": "Woensdag 30-12-2026 (ca. 11:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A (15 producten) opnieuw gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Overige officiële bronnen op 30-12 eerder gecontroleerd; geen rentes gewijzigd.",
+ "bron": "Woensdag 30-12-2026 (ca. 12:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A (15 producten) opnieuw gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Robuust en bunq gelijk aan het bestand. Geen rentes gewijzigd.",
  "periodes": [
   0,
   5,
@@ -3083,7 +3083,7 @@
   {
    "bank": "GitHub",
    "bron": "add_repo/clone",
-   "uitkomst": "add_repo niet beschikbaar in deze sessie (hulpmiddel niet gevonden, ook niet na verversen). Clone (alleen lezen) lukte; push geweigerd: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set, so the proxy will not inject a credential for it.' / 'fatal: unable to access 'https://github.com/daviddeweijer/rentevergelijker-data.git/': The requested URL returned error: 403' (30-12 ca. 11:00)"
+   "uitkomst": "30-12 ca. 12:00: add_repo niet beschikbaar in deze sessie (ToolSearch 'select:mcp__claude-code-remote__add_repo': 'No matching deferred tools found'; ook niet via 'add_repo github repository'). Clone (alleen lezen) lukte; push geweigerd: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set, so the proxy will not inject a credential for it.' / 'fatal: unable to access 'https://github.com/daviddeweijer/rentevergelijker-data.git/': The requested URL returned error: 403'."
   },
   {
    "bank": "Venn Hypotheken",
@@ -3102,18 +3102,18 @@
   },
   {
    "bank": "Kruiscontrole",
-   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (gelezen ca. 11:00)",
-   "uitkomst": "10 jaar: 36 producten, 170 cellen; enige afwijking bijBouwe t/m 60% (mijn 4,36 vs bron 4,39; bekende kolomafwijking, officiële bijBouwe-tabel van 28-12 gaat voor; open). Variabel C t/m G en label A: 15 producten, geen afwijkingen; alleen Argenta heeft labelkorting op variabel (0,10, in kortVar)."
+   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (gelezen ca. 12:00)",
+   "uitkomst": "10 jaar: 36 producten, 170 cellen; enige afwijking bijBouwe t/m 60% (mijn 4,36 vs bron 4,39; bekende kolomafwijking, officiële bijBouwe-tabel van 28-12 gaat voor; open). Variabel C t/m G: 15 producten, alle cellen gelijk. Label A: alleen Argenta 0,10 lager (kortVar, korting[A] 0,10 klopt); overige gelijk aan C t/m G."
   },
   {
-   "bank": "ASN Bank, Florius, bunq, Robuust, Vrij Leven",
-   "bron": "asnbank.nl hypotheekrente-archief (cloudbrowser, 30-12 ca. 11:00); Florius renteblad per 22-12-2026; mortgages.bunq.com (per 17-12); robuusthypotheken.nl; vrijlevenhypotheek.nl (30-12 ca. 10:00)",
-   "uitkomst": "Geen nieuwer ASN-tarievenblad dan per 30-12 (al verwerkt). Florius, bunq, Robuust en Vrij Leven gelijk aan het bestand."
+   "bank": "ASN Bank, bunq, Robuust",
+   "bron": "asnbank.nl hypotheekrente-archief (30-12 ca. 12:00); mortgages.bunq.com (per 17-12); robuusthypotheken.nl",
+   "uitkomst": "Geen nieuwer ASN-tarievenblad dan per 30-12 (al verwerkt). bunq en Robuust gelijk aan het bestand."
   },
   {
    "bank": "Niet opnieuw gecontroleerd",
    "bron": "—",
-   "uitkomst": "Deze ronde (30-12 ca. 11:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
+   "uitkomst": "Deze ronde (30-12 ca. 12:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Florius, Vrij Leven, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
   },
   {
    "bank": "Geen variabele rente voor nieuwe klanten (annuïteit)",
