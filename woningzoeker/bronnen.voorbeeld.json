@@ -1,0 +1,36 @@
+[
+  {
+    "naam": "Voorbeeld Makelaardij (feed)",
+    "soort": "feed",
+    "aan": false,
+    "url": "https://makelaar.example/api/objecten.json",
+    "headers": {"Authorization": "Bearer ${VOORBEELD_FEED_SLEUTEL}"},
+    "items": "resultaten",
+    "id": "objectcode",
+    "status": "status",
+    "status_overslaan": ["verkocht", "verhuurd", "ingetrokken"],
+    "velden": {
+      "straat": "adres.straat",
+      "huisnummer": "adres.huisnummer",
+      "postcode": "adres.postcode",
+      "plaats": "adres.plaats",
+      "prijs": "koopprijs",
+      "m2": "woonoppervlakte",
+      "slaapkamers": "aantalSlaapkamers",
+      "type": "soortWoning",
+      "url": "link",
+      "foto": "fotos.0.url"
+    },
+    "vast": {"transactie": "koop"}
+  },
+  {
+    "naam": "Voorbeeld Makelaardij (website)",
+    "soort": "site",
+    "aan": false,
+    "sitemap": "https://makelaar.example/sitemap.xml",
+    "url_patroon": "/aanbod/.+",
+    "makelaar": "Voorbeeld Makelaardij",
+    "max_per_ronde": 40,
+    "wachttijd": 2
+  }
+]

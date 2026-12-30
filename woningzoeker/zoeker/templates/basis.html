@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titel %}{{ SITE }}{% endblock %}</title>
+<link rel="icon" href="{{ url_for('static', filename='icoon.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='stijl.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="kop"><div class="breed">
+  <a class="merk" href="{{ url_for('zoeken') }}">{{ SITE }}</a>
+  <nav><a href="{{ url_for('nieuwe_melding') }}">Mailmelding</a><a href="{{ url_for('makelaar') }}">Voor makelaars</a></nav>
+</div></header>
+<main class="breed">
+{% for soort, m in get_flashed_messages(with_categories=true) %}<p class="melding {{ 'fout' if soort == 'fout' }}" role="status">{{ m }}</p>{% endfor %}
+{% block inhoud %}{% endblock %}
+</main>
+<footer class="breed voet"><a href="{{ url_for('privacy') }}">Privacy</a><span>Plaatsgegevens: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0)</span></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'basis.html' %}{% import 'velden.html' as v with context %}
+{% block titel %}Mailmelding - {{ SITE }}{% endblock %}
+{% block inhoud %}
+<div class="smal"><h1>Mail bij nieuwe woningen</h1>
+<p>Kies je wensen. Laat leeg wat niet uitmaakt.</p>
+{% if fout %}<p class="melding fout" role="alert">{{ fout }}</p>{% endif %}
+{{ v.onbekend_tekst(onbekend) }}
+<form method="post" class="kaart" action="{{ url_for('nieuwe_melding') }}">
+  {{ v.filters(f) }}
+  <hr>
+  <div class="veld"><label for="email">Je e-mailadres</label><input id="email" type="email" name="email" autocomplete="email" required value="{{ email }}"></div>
+  {{ v.frequentie_veld(frequentie) }}
+  <div class="weg" aria-hidden="true"><label>Laat dit leeg <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="vink"><input type="checkbox" name="akkoord" value="1" required> <span>Mail mij over woningen die passen. Afmelden kan altijd. Zie <a href="{{ url_for('privacy') }}">privacy</a>.</span></label>
+  <button class="knop">Zet melding aan</button>
+</form></div>
+{% endblock %}

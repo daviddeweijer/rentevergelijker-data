@@ -1,0 +1,15 @@
+{% autoescape false %}{{ totaal }} {{ 'nieuwe woning past' if totaal == 1 else 'nieuwe woningen passen' }} bij je zoekopdracht.
+
+{% for w in woningen %}{{ w | adres }}, {{ w.plaats }}
+{{ w | prijs }}{% if w.m2 %}, {{ w.m2 }} m²{% endif %}{% if w.type %}, {{ TYPES[w.type] }}{% endif %}
+
+{{ FASE_TEKST[w.fase] }}{% if w.verlaagd %}, prijs verlaagd{% endif %}
+
+{{ w.url or ('Aangeboden door ' ~ w.makelaar if w.makelaar else '') }}
+
+{% endfor %}{% if totaal > woningen | length %}En nog {{ totaal - woningen | length }} andere.
+{% endif %}Alle passende woningen: {{ zoeklink }}
+
+Voorkeuren wijzigen: {{ beheer }}
+Afmelden: {{ afmelden }}
+{% endautoescape %}

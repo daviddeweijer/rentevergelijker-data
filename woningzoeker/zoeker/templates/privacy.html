@@ -1,0 +1,6 @@
+{% extends 'basis.html' %}
+{% block titel %}Privacy - {{ SITE }}{% endblock %}
+{% block inhoud %}<div class="smal"><h1>Privacy</h1>
+<p>Voor een mailmelding bewaren we je e-mailadres, je zoekvoorkeuren en welke woningen we al hebben gemaild. We gebruiken dat alleen om je passende woningen te sturen, met jouw toestemming.</p>
+<ul><li>Bevestig je de melding niet, dan verwijderen we de gegevens na 7 dagen.</li><li>Meld je je af, dan verwijderen we alles meteen. De link staat onder elke mail.</li><li>We plaatsen geen volgcookies. Alleen makelaars die inloggen krijgen een noodzakelijke cookie.</li><li>Foto's van woningen laden rechtstreeks van de site van de makelaar. Die ziet daardoor je IP-adres.</li></ul>
+{% if CONTACT %}<p>Vragen, of je gegevens inzien? Mail <a href="mailto:{{ CONTACT }}">{{ CONTACT }}</a>.</p>{% endif %}</div>{% endblock %}

@@ -1,0 +1,60 @@
+{% macro bereik(titel, veld, f, eenheid='', max=true) %}
+<fieldset class="bereik"><legend>{{ titel }}{% if eenheid %} <small>({{ eenheid }})</small>{% endif %}</legend>
+  <input name="{{ veld }}_min" inputmode="numeric" placeholder="{{ 'Van' if max else 'Minimaal' }}" aria-label="{{ titel }} vanaf" value="{{ f[veld ~ '_min'] or '' }}">
+  {% if max %}<input name="{{ veld }}_max" inputmode="numeric" placeholder="Tot" aria-label="{{ titel }} tot" value="{{ f[veld ~ '_max'] or '' }}">{% endif %}
+</fieldset>
+{% endmacro %}
+
+{% macro vinkjes(titel, naam, opties, gekozen) %}
+<fieldset><legend>{{ titel }}</legend><div class="vakken">
+{% for k, v in opties %}<label class="vink"><input type="checkbox" name="{{ naam }}" value="{{ k }}"{{ ' checked' if k in gekozen }}> {{ v }}</label>{% endfor %}
+</div></fieldset>
+{% endmacro %}
+
+{% macro filters(f) %}
+<fieldset class="keuze"><legend class="weg">Kopen of huren</legend>
+  <label><input type="radio" name="transactie" value="koop"{{ ' checked' if f.transactie == 'koop' }}><span>Koop</span></label>
+  <label><input type="radio" name="transactie" value="huur"{{ ' checked' if f.transactie == 'huur' }}><span>Huur</span></label>
+</fieldset>
+<div class="veld" data-plaatsen>
+  <label for="plaats">Woonplaatsen</label>
+  <input id="plaats" name="plaats" list="plaatsen" autocomplete="off" placeholder="Bijvoorbeeld Utrecht, Zeist" value="{{ f.plaats | join(', ') }}">
+  <datalist id="plaatsen">{% for p in PLAATSEN %}<option value="{{ p }}">{% endfor %}</datalist>
+</div>
+<div class="veld"><label for="straal">Straal rond deze plaatsen</label>
+  <select id="straal" name="straal">{% for s in STRALEN %}<option value="{{ s }}"{{ ' selected' if s == f.straal }}>{{ '+ %d km' % s if s else 'Alleen de plaats zelf' }}</option>{% endfor %}</select></div>
+<details{{ ' open' if f.provincie or f.postcode }}><summary>Provincie of postcode</summary>
+  <fieldset><legend>Provincies</legend>
+  {% for p in PROVINCIES %}<label class="vink"><input type="checkbox" name="provincie" value="{{ p }}"{{ ' checked' if p in f.provincie }}> {{ p }}</label>{% endfor %}</fieldset>
+  <div class="veld"><label for="postcode">Postcodes beginnen met</label>
+  <input id="postcode" name="postcode" placeholder="Bijvoorbeeld 3511, 37" value="{{ f.postcode | join(', ') }}"></div>
+</details>
+{{ bereik('Prijs', 'prijs', f, '€') }}
+{{ bereik('Woonoppervlakte', 'm2', f, 'm²') }}
+<div class="twee">{{ bereik('Kamers', 'kamers', f, max=false) }}{{ bereik('Slaapkamers', 'slaapkamers', f, max=false) }}</div>
+{{ vinkjes('Type woning', 'type', TYPES.items(), f.type) }}
+<details{{ ' open' if f.kenmerk or f.perceel_min or f.bouwjaar_min or f.bouwjaar_max or f.label_min }}><summary>Meer wensen</summary>
+  {{ vinkjes('Kenmerken', 'kenmerk', KENMERKEN.items(), f.kenmerk) }}
+  {{ bereik('Perceel', 'perceel', f, 'm²', max=false) }}
+  {{ bereik('Bouwjaar', 'bouwjaar', f) }}
+  <div class="veld"><label for="label_min">Energielabel</label>
+  <select id="label_min" name="label_min"><option value="">Maakt niet uit</option>{% for l in LABELS %}<option{{ ' selected' if l == f.label_min }} value="{{ l }}">{{ l }}{{ ' of beter' if not loop.first }}</option>{% endfor %}</select></div>
+</details>
+<fieldset><legend>Vroeg erbij</legend>
+  <label class="vink"><input type="checkbox" name="fase" value="voor"{{ ' checked' if f.fase == 'voor' }}> Alleen woningen die nog niet op funda staan</label>
+  <label class="vink"><input type="checkbox" name="streng" value="1"{{ ' checked' if f.streng }}> Sla woningen met ontbrekende gegevens over</label>
+</fieldset>
+{% endmacro %}
+
+{% macro frequentie_veld(gekozen) %}
+<div class="veld"><label for="frequentie">Hoe vaak wil je mail?</label>
+<select id="frequentie" name="frequentie">{% for k, v in FREQUENTIES.items() %}<option value="{{ k }}"{{ ' selected' if k == gekozen }}>{{ v }}</option>{% endfor %}</select></div>
+{% endmacro %}
+
+{% macro onbekend_tekst(namen) %}
+{% if namen %}<p class="melding">We kennen {{ namen | join(', ') }} niet. We zoeken daar alleen op de exacte naam, zonder straal.</p>{% endif %}
+{% endmacro %}
+
+{% macro overzicht(regels) %}
+<dl class="overzicht">{% for k, v in regels %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+{% endmacro %}

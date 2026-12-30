@@ -1,0 +1,3 @@
+{% extends 'basis.html' %}
+{% block inhoud %}<div class="smal"><h1>Melding stoppen?</h1><p>We verwijderen je zoekopdracht en je e-mailadres ({{ m.email }}).</p>
+<form method="post" class="acties"><button class="knop">Meld mij af</button><a class="knop licht" href="{{ url_for('beheer', token=m.token) }}">Terug</a></form></div>{% endblock %}
