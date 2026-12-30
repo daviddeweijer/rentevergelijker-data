@@ -20,13 +20,6 @@ CREATE TABLE IF NOT EXISTS bronnen (
 CREATE TABLE IF NOT EXISTS paginas (
   bron TEXT NOT NULL, url TEXT NOT NULL, basis INTEGER NOT NULL, opgehaald TEXT,
   PRIMARY KEY (bron, url));
-CREATE TABLE IF NOT EXISTS meldingen (
-  id INTEGER PRIMARY KEY, email TEXT NOT NULL, token TEXT NOT NULL UNIQUE, filter TEXT NOT NULL,
-  frequentie TEXT NOT NULL, bevestigd INTEGER NOT NULL DEFAULT 0, gepauzeerd INTEGER NOT NULL DEFAULT 0,
-  gemaakt TEXT NOT NULL, laatst_verwerkt TEXT);
-CREATE TABLE IF NOT EXISTS verzonden (
-  melding_id INTEGER NOT NULL REFERENCES meldingen(id) ON DELETE CASCADE,
-  sleutel TEXT NOT NULL, op TEXT NOT NULL, PRIMARY KEY (melding_id, sleutel));
 CREATE TABLE IF NOT EXISTS makelaars (
   id INTEGER PRIMARY KEY, naam TEXT NOT NULL UNIQUE, code_hash TEXT NOT NULL UNIQUE);
 """
@@ -90,20 +83,27 @@ def _voeg_samen(rijen):
     w["fase"] = fase(w)
     grens = dagen_geleden(config.NIEUWS_DAGEN)
     w["verlaagd"] = bool(w["prijs_verlaagd_op"] and w["prijs_verlaagd_op"] >= grens)
-    w["nieuw"] = (w["eerst_gezien"] >= grens and w["fase"] != "oud"
-                  and (not w["bestaand"] or w["fase"] == "voor"))
+    nieuw = (w["eerst_gezien"] >= grens and w["fase"] != "oud"
+             and (not w["bestaand"] or w["fase"] == "voor"))
+    w["nieuws"] = nieuw or w["verlaagd"]
+    w["moment"] = w["prijs_verlaagd_op"] if w["verlaagd"] else w["eerst_gezien"]
     return w
 
 
-def actieve_woningen(c, transactie=None):
+def actieve_woningen(c):
     """Alle actieve woningen, ontdubbeld op adres, nieuwste eerst."""
-    sql, args = "SELECT * FROM woningen WHERE actief=1", ()
-    if transactie:
-        sql, args = sql + " AND transactie=?", (transactie,)
     groepen = {}
-    for r in c.execute(sql + " ORDER BY id", args):
+    for r in c.execute("SELECT * FROM woningen WHERE actief=1 ORDER BY id"):
         groepen.setdefault(r["sleutel"], []).append(r)
     uit = [_voeg_samen(r) for r in groepen.values()]
-    uit.sort(key=lambda w: (w["nieuw"] or w["verlaagd"], w["prijs_verlaagd_op"] or w["eerst_gezien"], w["id"]),
-             reverse=True)
+    uit.sort(key=lambda w: (w["nieuws"], w["moment"], w["id"]), reverse=True)
     return uit
+
+
+def publiek():
+    """De inhoud van woningen.json: alleen wat de site laat zien."""
+    intern = ("bron", "sleutel", "bestaand", "eerst_gezien", "prijs_verlaagd_op", "funda", "omschrijving")
+    with verbinding() as c:
+        ws = actieve_woningen(c)
+    return {"bijgewerkt": nu(), "demo": any(w["bron"] == "demo" for w in ws), "dagen": config.NIEUWS_DAGEN,
+            "woningen": [{k: v for k, v in w.items() if k not in intern} for w in ws]}

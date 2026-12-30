@@ -1,15 +1,11 @@
-import email
 import http.server
 import json
 import re
 import threading
-from datetime import datetime, timedelta
-from email import policy
 
 import pytest
-from werkzeug.datastructures import MultiDict
 
-from zoeker import bronnen, config, db, filters, meldingen, model, sync
+from zoeker import bronnen, config, db, export, model, sync
 from zoeker.web import code_hash, maak_app
 
 VANDAAG = model.nu()[:10]
@@ -20,15 +16,10 @@ def woning(**k):
                               "prijs": "€ 425.000 k.k.", "m2": "95 m²", "type": "Appartement"} | k)
 
 
-def filt(*paren, **k):
-    return filters.uit_formulier(MultiDict([*paren, *k.items()]))
-
-
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "VAR", tmp_path)
     monkeypatch.setattr(config, "DB_PAD", tmp_path / "t.db")
-    monkeypatch.setattr(config, "SMTP_HOST", "")
     return maak_app()
 
 
@@ -54,28 +45,14 @@ def server():
     s.shutdown()
 
 
-def mails(app):
-    return [email.message_from_bytes(p.read_bytes(), policy=policy.default)
-            for p in sorted((config.VAR / "uitgaand").glob("*.eml"))]
-
-
-def ronde(app, moment=None):
-    with app.app_context():
-        return meldingen.verstuur_alles(moment)
-
-
 def bewaar(eid="1", bron="b", bestaand=False, **k):
     with db.verbinding() as c:
         db.bewaar_woning(c, bron, eid, woning(**k), bestaand)
 
 
-def abonneer(app, freq="direct", **velden):
-    c = app.test_client()
-    r = c.post("/melding", data={"email": "ik@example.com", "akkoord": "1", "frequentie": freq} | velden)
-    assert r.status_code == 200
-    pad = re.search(r"/melding/\S+", mails(app)[-1].get_body(("plain",)).get_content())[0]
-    c.post(pad, data={"actie": "bevestig"})
-    return pad
+def lijst():
+    with db.verbinding() as c:
+        return db.actieve_woningen(c)
 
 
 @pytest.mark.parametrize("ruw,uit", [("€ 425.000 k.k.", 425000), ("€ 425.000,-", 425000), ("1.450,50", 1450), ("112,5 m²", 112),
@@ -105,108 +82,48 @@ def test_fase():
     assert model.fase({"funda": None}) == "onbekend"
 
 
-def test_filter_gebied():
-    assert filters.past(woning(), filt())
-    assert filters.past(woning(), filt(plaats="utrecht"))
-    assert not filters.past(woning(), filt(plaats="Zeist"))
-    assert filters.past(woning(), filt(plaats="Zeist", straal="15"))
-    assert filters.past(woning(), filt(plaats="Zeist", provincie="Utrecht"))
-    assert filters.past(woning(), filt(postcode="1011, 35"))
-    assert filters.past(woning(plaats="Den Bosch"), filt(plaats="'s-Hertogenbosch"))
-    ov = woning(plaats="Hengelo", provincie="Overijssel")
-    assert filters.past(ov, filt(plaats="Hengelo (Overijssel)"))
-    assert not filters.past(ov, filt(plaats="Hengelo (Gelderland)", straal="10"))
-
-
-def test_filter_wensen():
-    assert filters.past(woning(), filt(prijs_max="450000", m2_min="90", type="appartement"))
-    assert not filters.past(woning(), filt(m2_min="100"))
-    assert not filters.past(woning(), filt(type="vrijstaand"))
-    assert not filters.past(woning(), filt(transactie="huur"))
-    assert not filters.past(woning(energielabel="C"), filt(label_min="B"))
-    assert filters.past(woning(kenmerken=["tuin", "garage"]), filt(kenmerk="tuin"))
-    assert not filters.past(woning(kenmerken=["balkon"]), filt(kenmerk="tuin"))
-
-
-def test_onvolledige_woning_alleen_weg_bij_streng():
-    w = woning(m2=None, type="woonhuis")
-    assert filters.past(w, filt(m2_min="100", type="hoekwoning"))
-    assert not filters.past(w, filt(m2_min="100", type="hoekwoning", streng="1"))
-
-
-def test_query_heen_en_terug():
-    f = filt(("plaats", "Zeist"), ("plaats", "Hengelo (Overijssel)"), ("type", "studio"), straal="5", postcode="35 1011",
-             prijs_max="300000", fase="voor", streng="1", label_min="A++")
-    assert filters.uit_formulier(MultiDict(filters.naar_query(f))) == f
-
-
-def test_melding_van_aanmelden_tot_afmelden(app):
-    c = app.test_client()
-    c.post("/melding", data={"email": "ik@example.com", "akkoord": "1", "plaats": "Utrecht"})
-    bewaar(funda="nee")
-    assert ronde(app) == (0, 0)  # niet bevestigd, dus geen woningmail
-    pad = re.search(r"/melding/\S+", mails(app)[0].get_body(("plain",)).get_content())[0]
-    c.get(pad)
-    assert ronde(app) == (0, 0)  # alleen openen (mailscanner) bevestigt niet
-    c.post(pad, data={"actie": "bevestig"})
-    assert ronde(app) == (1, 0)
-    m = mails(app)[-1]
-    assert "Kerkstraat 12" in m["Subject"] and "Nog niet op funda" in m.get_body(("html",)).get_content()
-    assert m["List-Unsubscribe"] == f"<{config.BASE_URL}{pad}/afmelden>"
-    assert ronde(app) == (0, 0)  # nooit dubbel
-    c.post(pad + "/afmelden", data={"List-Unsubscribe": "One-Click"})
-    assert c.get(pad).status_code == 404
-    with db.verbinding() as con:
-        assert con.execute("SELECT count(*) FROM verzonden").fetchone()[0] == 0
+def test_nieuwste_bovenaan_en_oud_is_geen_nieuws(app):
+    for eid, nr in (("1", "1"), ("2", "2"), ("3", "3")):
+        bewaar(eid, huisnummer=nr)
+    bewaar("4", huisnummer="4", bestaand=True)
+    with db.verbinding() as c:
+        c.execute("UPDATE woningen SET eerst_gezien=? WHERE extern_id='1'", (model.dagen_geleden(1),))
+        c.execute("UPDATE woningen SET eerst_gezien=? WHERE extern_id='2'", (model.dagen_geleden(40),))
+    assert [(w["huisnummer"], w["nieuws"]) for w in lijst()] == [("3", True), ("1", True), ("4", False), ("2", False)]
 
 
 def test_dubbel_adres_en_bestaande_voorraad(app):
-    abonneer(app)
     bewaar("1", "a", bestaand=True)
     bewaar("x", "b")  # zelfde adres, al bekend via bron a
-    assert ronde(app) == (0, 0)
-    bewaar("2", "a", huisnummer="14")
-    bewaar("y", "b", huisnummer="14")
-    ronde(app)
-    assert "Kerkstraat 14" in mails(app)[-1]["Subject"]
+    assert [w["nieuws"] for w in lijst()] == [False]
 
 
-def test_prijsverlaging_binnen_budget_geeft_mail(app):
-    abonneer(app, prijs_max="400000")
-    bewaar(bestaand=True)
-    assert ronde(app) == (0, 0)
-    bewaar(prijs=395000)
-    assert ronde(app) == (1, 0)
-    assert "Prijs verlaagd" in mails(app)[-1].get_body(("html",)).get_content()
+def test_prijsverlaging_is_nieuws(app):
+    bewaar("1", bestaand=True)
+    bewaar("1", prijs=395000)
+    w = lijst()[0]
+    assert (w["nieuws"], w["verlaagd"], w["vorige_prijs"]) == (True, True, 425000)
+    bewaar("1", prijs=410000)
+    assert not lijst()[0]["nieuws"]
 
 
-def test_mislukte_mail_wordt_opnieuw_geprobeerd(app, monkeypatch):
-    abonneer(app)
-    bewaar()
-    echt = meldingen.mail.verstuur
-    monkeypatch.setattr(meldingen.mail, "verstuur", lambda *a, **k: (_ for _ in ()).throw(OSError("plat")))
-    assert ronde(app) == (0, 1)
-    monkeypatch.setattr(meldingen.mail, "verstuur", echt)
-    assert ronde(app) == (1, 0)
+def test_export(app, tmp_path):
+    bewaar(omschrijving='</script>"', funda="nee")
+    assert export.exporteer(tmp_path / "uit") == 1
+    d = json.loads((tmp_path / "uit/woningen.json").read_text())
+    assert d["woningen"][0]["fase"] == "voor" and "bron" not in d["woningen"][0] and not d["demo"]
+    assert (tmp_path / "uit/index.html").exists() and (tmp_path / "uit/plaatsen.json").exists()
+    with db.verbinding() as c:
+        c.execute("DELETE FROM woningen")
+    assert export.exporteer(tmp_path / "uit") == 0
+    assert json.loads((tmp_path / "uit/woningen.json").read_text())["woningen"] == []
 
 
-def test_dagelijks(app):
-    abonneer(app, "dagelijks")
-    ronde(app)
-    bewaar()
-    nu = datetime.now(meldingen.NL)
-    morgen = nu + timedelta(days=1)
-    assert ronde(app, nu.replace(hour=23)) == (0, 0)
-    assert ronde(app, morgen.replace(hour=7)) == (0, 0)
-    assert ronde(app, morgen.replace(hour=8)) == (1, 0)
-
-
-def test_ongeldige_aanmelding_en_misbruik(app):
+def test_server_toont_site(app):
     c = app.test_client()
-    assert c.post("/melding", data={"email": "a@b.nl\nBcc: x@y.nl", "akkoord": "1"}).status_code == 400
-    assert c.post("/melding", data={"email": "a@b.nl"}).status_code == 400
-    codes = [c.post("/melding", data={"email": "a@example.com", "akkoord": "1"}).status_code for _ in range(4)]
-    assert codes == [200, 200, 200, 400]
+    for pad in ("/", "/app.js", "/stijl.css", "/plaatsen.json", "/woningen.json"):
+        assert c.get(pad).status_code == 200
+    assert c.get("/bestaat-niet").status_code == 404
 
 
 def test_makelaar(app):
@@ -216,13 +133,13 @@ def test_makelaar(app):
     assert c.get("/makelaar").status_code == 302
     c.post("/makelaar/login", data={"code": "geheim"})
     c.post("/makelaar", data={"straat": "Dorpsstraat", "huisnummer": "3", "postcode": "3701AA", "plaats": "Zeist",
-                              "prijs": "300000", "funda": "nee", "omschrijving": "<script>x"})
-    assert "Dorpsstraat 3" in c.get("/?plaats=Zeist&fase=voor").text
+                              "prijs": "300000", "funda": "nee"})
+    assert [w["fase"] for w in c.get("/woningen.json").get_json()["woningen"]] == ["voor"]
     eid = re.search(r'name="id" value="([^"]+)"', c.get("/makelaar").text)[1]
     c.post("/makelaar", data={"actie": "funda", "id": eid})
-    assert "Net op funda" in c.get("/?plaats=Zeist").text
+    assert "Net op funda" in c.get("/makelaar").text
     c.post("/makelaar", data={"actie": "intrekken", "id": eid})
-    assert "Dorpsstraat 3" not in c.get("/").text
+    assert c.get("/woningen.json").get_json()["woningen"] == []
 
 
 def test_api(app):
@@ -243,21 +160,20 @@ def test_feed_json(app, server):
            "status_overslaan": ["Verkocht"], "velden": {"straat": "a.s", "huisnummer": "a.n", "prijs": "p"}, "vast": {"plaats": "Zeist"}}
     def zet():
         server.paginas["/f"] = json.dumps({"r": items})
-    def lijst():
-        with db.verbinding() as c:
-            return {w["huisnummer"]: w["nieuw"] for w in db.actieve_woningen(c)}
+    def stand():
+        return {w["huisnummer"]: w["nieuws"] for w in lijst()}
     zet()
     assert sync.sync_bron(cfg)
-    assert lijst() == {str(i): False for i in range(1, 6)}  # beginvoorraad is geen nieuws
+    assert stand() == {str(i): False for i in range(1, 6)}  # beginvoorraad is geen nieuws
     items[0]["st"] = "verkocht"
     items.append({"code": 6, "a": {"s": "Laan", "n": 6}, "p": 1})
     zet()
     assert sync.sync_bron(cfg)
-    assert lijst() == {"2": False, "3": False, "4": False, "5": False, "6": True}
+    assert stand() == {"2": False, "3": False, "4": False, "5": False, "6": True}
     items.clear()
     zet()
     assert not sync.sync_bron(cfg)  # lege feed wist de voorraad niet
-    assert len(lijst()) == 5
+    assert len(stand()) == 5
 
 
 def test_feed_xml(server):
@@ -288,7 +204,7 @@ def test_site(app, server):
         assert sync.sync_bron(cfg)
     with db.verbinding() as c:
         ws = {w["huisnummer"]: w for w in db.actieve_woningen(c)}
-    assert {k: w["nieuw"] for k, w in ws.items()} == {"1": False, "2": False, "3": True}
+    assert {k: w["nieuws"] for k, w in ws.items()} == {"1": False, "2": False, "3": True}
     assert (ws["3"]["m2"], ws["3"]["prijs"], ws["3"]["plaats"]) == (120, 450000, "Zeist")
     assert "/aanbod/geheim" not in server.gezien and "/contact" not in server.gezien
 

@@ -1,4 +1,4 @@
 {% extends 'basis.html' %}
-{% block titel %}Voor makelaars - {{ SITE }}{% endblock %}
-{% block inhoud %}<div class="smal"><h1>Voor makelaars</h1><p>Bereik zoekers al voordat een woning op funda staat. Log in met je toegangscode.{% if CONTACT %} Nog geen code? Mail <a href="mailto:{{ CONTACT }}">{{ CONTACT }}</a>.{% endif %}</p>
-<form method="post" class="kaart"><div class="veld"><label for="code">Toegangscode</label><input id="code" name="code" type="password" autocomplete="current-password" required></div><button class="knop">Inloggen</button></form></div>{% endblock %}
+{% block titel %}Voor makelaars - {{ SITE }}{% endblock %}{% block kop %}Voor makelaars{% endblock %}
+{% block inhoud %}<div class="card"><h2>Inloggen</h2><p>Bereik zoekers al voordat een woning op funda staat.{% if CONTACT %} Nog geen toegangscode? Mail <a href="mailto:{{ CONTACT }}">{{ CONTACT }}</a>.{% endif %}</p>
+<form method="post" class="panel fg"><div class="f"><label for="code">Toegangscode</label><input id="code" name="code" type="password" autocomplete="current-password" required></div><button class="pdfb">Inloggen</button></form></div>{% endblock %}

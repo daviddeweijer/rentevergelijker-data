@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woningzoeker</title>
+<meta name="claude:search" content="Woningzoeker voor koop- en huurwoningen in Nederland. Een tab met nieuwe woningen, nieuwste bovenaan per dag, en een tab met alle woningen. Filteren op plaats met straal, provincie, prijs, woonoppervlakte, type en kenmerken; voorkeuren blijven bewaard. Navy kop met witte tabbladen en witte kaarten, in de stijl van een rentevergelijker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2300408f%22/%3E%3Cpath d=%22M32 13 12 30v22h40V30z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M27 36h10v16H27z%22 fill=%22%23f28a00%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header class="top"><div class="in"><div class="logo">Woningzoeker</div><a class="toplink" id="portaal" href="makelaar" hidden>Voor makelaars</a></div></header>
+<div class="wrap">
+<section class="hero">
+ <div class="htop"><h1 id="titel">Nieuwe woningen</h1><button type="button" class="hbtn" id="ververs">⟳ Laatste woningen ophalen</button></div>
+ <nav class="ribbon" aria-label="Onderdelen"><a class="rtab" href="#nieuw" data-tab="nieuw">Nieuwe woningen</a><a class="rtab" href="#alle" data-tab="alle">Alle woningen</a></nav>
+</section>
+<main>
+<p class="demo" id="demo" hidden><b>Voorbeeld.</b> Deze woningen zijn verzonnen. Zodra er een makelaar of feed is gekoppeld, staan hier echte woningen.</p>
+<details class="card" id="voorkeuren">
+ <summary><h2>Jouw voorkeuren</h2><span id="gekozen"></span></summary>
+ <p class="note">Je keuzes blijven bewaard in deze browser. Laat leeg wat niet uitmaakt.</p>
+ <form class="panel" id="filter">
+  <div class="fg">
+   <div class="f"><span class="lab" id="l_tr">Kopen of huren</span><div class="seg" role="radiogroup" aria-labelledby="l_tr"><label><input type="radio" name="transactie" value="koop" id="tr_koop" checked><span>Koop</span></label><label><input type="radio" name="transactie" value="huur" id="tr_huur"><span>Huur</span></label></div></div>
+   <div class="f breed"><label for="plaats">Woonplaatsen</label><div class="chips" id="chips"></div><input id="plaats" list="plaatsen" autocomplete="off" placeholder="Typ een plaats"><datalist id="plaatsen"></datalist></div>
+   <div class="f"><label for="straal">Straal rond plaatsen</label><select id="straal"><option value="0">Alleen de plaats zelf</option><option value="2">+ 2 km</option><option value="5">+ 5 km</option><option value="10">+ 10 km</option><option value="15">+ 15 km</option><option value="25">+ 25 km</option><option value="50">+ 50 km</option></select></div>
+   <div class="f"><label for="provincie">Provincie</label><select id="provincie"><option value="">Alle provincies</option></select></div>
+   <div class="f"><label for="prijs_min">Prijs vanaf</label><input id="prijs_min" inputmode="numeric" placeholder="€"></div>
+   <div class="f"><label for="prijs_max">Prijs tot</label><input id="prijs_max" inputmode="numeric" placeholder="€"></div>
+   <div class="f"><label for="m2_min">Woonoppervlakte vanaf</label><input id="m2_min" inputmode="numeric" placeholder="m²"></div>
+   <div class="f"><label for="slaapkamers_min">Slaapkamers vanaf</label><input id="slaapkamers_min" inputmode="numeric"></div>
+  </div>
+  <fieldset><legend>Type woning</legend><div class="vinkjes" id="types"></div></fieldset>
+  <details id="meer"><summary>Meer wensen</summary>
+   <div class="fg">
+    <div class="f"><label for="postcode">Postcodes beginnen met</label><input id="postcode" placeholder="3511, 37"></div>
+    <div class="f"><label for="m2_max">Woonoppervlakte tot</label><input id="m2_max" inputmode="numeric" placeholder="m²"></div>
+    <div class="f"><label for="perceel_min">Perceel vanaf</label><input id="perceel_min" inputmode="numeric" placeholder="m²"></div>
+    <div class="f"><label for="kamers_min">Kamers vanaf</label><input id="kamers_min" inputmode="numeric"></div>
+    <div class="f"><label for="bouwjaar_min">Bouwjaar vanaf</label><input id="bouwjaar_min" inputmode="numeric"></div>
+    <div class="f"><label for="bouwjaar_max">Bouwjaar tot</label><input id="bouwjaar_max" inputmode="numeric"></div>
+    <div class="f"><label for="label_min">Energielabel</label><select id="label_min"><option value="">Maakt niet uit</option></select></div>
+   </div>
+   <fieldset><legend>Kenmerken</legend><div class="vinkjes" id="kenmerken"></div></fieldset>
+  </details>
+  <div class="vinkjes onder"><label><input type="checkbox" id="voor"> Alleen nog niet op funda</label><label><input type="checkbox" id="streng"> Sla woningen met ontbrekende gegevens over</label><button type="button" class="x" id="wis">Wis alles</button></div>
+ </form>
+</details>
+<div class="card">
+ <div class="lkop"><h2 id="aantal" role="status">Laden…</h2><div class="f" id="sorteervak"><label for="sorteer">Sorteren</label><select id="sorteer"><option value="">Nieuwste eerst</option><option value="prijs_op">Laagste prijs</option><option value="prijs_af">Hoogste prijs</option><option value="m2">Grootste</option></select></div></div>
+ <p class="note" id="uitleg"></p>
+ <div class="tiles" id="tegels"></div>
+ <div id="lijst"></div>
+ <p class="note" id="bij"></p>
+</div>
+</main>
+<footer class="note">Plaatsgegevens: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Controleer gegevens altijd bij de makelaar.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

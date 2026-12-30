@@ -45,4 +45,3 @@ def ruim_op():
         c.execute("UPDATE woningen SET actief=0 WHERE bron LIKE 'makelaar:%' AND laatst_gezien < ?",
                   (dagen_geleden(config.MAKELAAR_VERLOOPT),))
         c.execute("DELETE FROM woningen WHERE actief=0 AND laatst_gezien < ?", (dagen_geleden(365),))
-        c.execute("DELETE FROM meldingen WHERE bevestigd=0 AND gemaakt < ?", (dagen_geleden(7),))

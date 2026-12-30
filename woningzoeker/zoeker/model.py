@@ -71,7 +71,7 @@ def type_van(tekst):
 
 
 def webadres(u):
-    """Alleen http(s): deze links komen op de site en in mails terecht."""
+    """Alleen http(s): deze links komen op de site terecht."""
     u = str(u or "").strip()
     try:
         d = urlsplit(u)
@@ -165,7 +165,7 @@ def maak_woning(d):
 
 
 def adres_sleutel(w, bron, extern_id):
-    """Zelfde adres bij twee bronnen = zelfde sleutel, zodat niemand dubbele mail krijgt."""
+    """Zelfde adres bij twee bronnen = zelfde sleutel, zodat de woning maar één keer in de lijst staat."""
     if w["huisnummer"]:
         nr = w["huisnummer"] + "-" + norm(w["toevoeging"]).replace(" ", "")
         if w["postcode"] and len(w["postcode"]) == 6:

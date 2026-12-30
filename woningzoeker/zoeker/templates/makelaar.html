@@ -1,25 +1,23 @@
 {% extends 'basis.html' %}
-{% block titel %}Jouw woningen - {{ SITE }}{% endblock %}
-{% macro veld(naam, titel, verplicht=false, soort='text', hint='') %}<div class="veld"><label for="{{ naam }}">{{ titel }}</label><input id="{{ naam }}" name="{{ naam }}" type="{{ soort }}" value="{{ form.get(naam, '') }}" placeholder="{{ hint }}"{{ ' required' if verplicht }}></div>{% endmacro %}
+{% block titel %}Jouw woningen - {{ SITE }}{% endblock %}{% block kop %}{{ mk.naam }}{% endblock %}
+{% macro veld(naam, titel, verplicht=false, soort='text', hint='') %}<div class="f"><label for="{{ naam }}">{{ titel }}</label><input id="{{ naam }}" name="{{ naam }}" type="{{ soort }}" value="{{ form.get(naam, '') }}" placeholder="{{ hint }}"{{ ' required' if verplicht }}></div>{% endmacro %}
 {% block inhoud %}
-<div class="smal"><div class="balk"><h1>{{ mk.naam }}</h1><form method="post" action="{{ url_for('makelaar_uit') }}"><button class="knop licht">Uitloggen</button></form></div>
-<h2>Jouw woningen</h2>
+<div class="card"><div class="lkop"><h2>Jouw woningen</h2><form method="post" action="{{ url_for('makelaar_uit') }}"><button class="x">Uitloggen</button></form></div>
 {% if not eigen %}<p>Je hebt nog geen woningen geplaatst.</p>{% endif %}
-<ul class="eigen">{% for w in eigen %}<li><div><strong>{{ w | adres }}, {{ w.plaats }}</strong><br>{{ w | prijs }} <span class="fase {{ w.fase }}">{{ FASE_TEKST[w.fase] }}</span></div>
-<form method="post" class="acties"><input type="hidden" name="id" value="{{ w.id }}">{% if w.fase in ('voor', 'onbekend') %}<button class="knop licht" name="actie" value="funda">Staat nu op funda</button>{% endif %}<button class="knop licht" name="actie" value="intrekken">Intrekken</button></form></li>{% endfor %}</ul>
-<h2>Woning plaatsen</h2>
-<form method="post" class="kaart">
-<div class="twee"><div class="veld"><label for="transactie">Koop of huur</label><select id="transactie" name="transactie"><option value="koop">Koop</option><option value="huur"{{ ' selected' if form.get('transactie') == 'huur' }}>Huur</option></select></div>
-<div class="veld"><label for="type">Type</label><select id="type" name="type">{% for k, t in TYPES.items() %}<option value="{{ k }}"{{ ' selected' if form.get('type') == k }}>{{ t }}</option>{% endfor %}</select></div>
+<ul class="eigen">{% for w in eigen %}<li><div><strong>{{ w | adres }}, {{ w.plaats }}</strong><br>{{ w | prijs }} <span class="pill {{ w.fase }}">{{ FASE_TEKST[w.fase] }}</span></div>
+<form method="post" class="knoppen"><input type="hidden" name="id" value="{{ w.id }}">{% if w.fase in ('voor', 'onbekend') %}<button class="x" name="actie" value="funda">Staat nu op funda</button>{% endif %}<button class="x" name="actie" value="intrekken">Intrekken</button></form></li>{% endfor %}</ul></div>
+<div class="card"><h2>Woning plaatsen</h2>
+<form method="post"><div class="panel"><div class="fg">
+<div class="f"><label for="transactie">Koop of huur</label><select id="transactie" name="transactie"><option value="koop">Koop</option><option value="huur"{{ ' selected' if form.get('transactie') == 'huur' }}>Huur</option></select></div>
+<div class="f"><label for="type">Type</label><select id="type" name="type">{% for k, t in TYPES.items() %}<option value="{{ k }}"{{ ' selected' if form.get('type') == k }}>{{ t }}</option>{% endfor %}</select></div>
 {{ veld('straat', 'Straat', true) }}{{ veld('huisnummer', 'Huisnummer', true, hint='12 A') }}
 {{ veld('postcode', 'Postcode', hint='1234 AB') }}{{ veld('plaats', 'Plaats', true) }}
 {{ veld('prijs', 'Prijs in euro') }}{{ veld('m2', 'Woonoppervlakte in m²') }}
 {{ veld('perceel', 'Perceel in m²') }}{{ veld('kamers', 'Kamers') }}
 {{ veld('slaapkamers', 'Slaapkamers') }}{{ veld('bouwjaar', 'Bouwjaar') }}
-<div class="veld"><label for="energielabel">Energielabel</label><select id="energielabel" name="energielabel"><option value="">Onbekend</option>{% for l in LABELS %}<option{{ ' selected' if form.get('energielabel') == l }}>{{ l }}</option>{% endfor %}</select></div>
-<div class="veld"><label for="funda">Staat op funda?</label><select id="funda" name="funda"><option value="nee">Nog niet</option><option value="ja"{{ ' selected' if form.get('funda') == 'ja' }}>Ja</option></select></div></div>
-<fieldset><legend>Kenmerken</legend><div class="vakken">{% for k, t in KENMERKEN.items() %}<label class="vink"><input type="checkbox" name="kenmerken" value="{{ k }}"{{ ' checked' if form and k in form.getlist('kenmerken') }}> {{ t }}</label>{% endfor %}</div></fieldset>
-{{ veld('url', 'Link naar de woning', soort='url', hint='https://') }}{{ veld('foto', 'Link naar een foto', soort='url', hint='https://') }}
-<div class="veld"><label for="omschrijving">Omschrijving</label><textarea id="omschrijving" name="omschrijving" maxlength="600" rows="4">{{ form.get('omschrijving', '') }}</textarea></div>
-<button class="knop">Woning plaatsen</button></form></div>
+<div class="f"><label for="energielabel">Energielabel</label><select id="energielabel" name="energielabel"><option value="">Onbekend</option>{% for l in LABELS %}<option{{ ' selected' if form.get('energielabel') == l }}>{{ l }}</option>{% endfor %}</select></div>
+<div class="f"><label for="funda">Staat op funda?</label><select id="funda" name="funda"><option value="nee">Nog niet</option><option value="ja"{{ ' selected' if form.get('funda') == 'ja' }}>Ja</option></select></div>
+{{ veld('url', 'Link naar de woning', soort='url', hint='https://') }}{{ veld('foto', 'Link naar een foto', soort='url', hint='https://') }}</div>
+<fieldset><legend>Kenmerken</legend><div class="vinkjes">{% for k, t in KENMERKEN.items() %}<label><input type="checkbox" name="kenmerken" value="{{ k }}"{{ ' checked' if form and k in form.getlist('kenmerken') }}> {{ t }}</label>{% endfor %}</div></fieldset></div>
+<button class="pdfb meer">Woning plaatsen</button></form></div>
 {% endblock %}

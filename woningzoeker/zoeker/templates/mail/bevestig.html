@@ -1,6 +1,0 @@
-{% extends 'mail/basis.html' %}{% block inhoud %}
-<h1 style="font-size:24px;margin:0 0 12px">Klopt je zoekopdracht?</h1>
-<p>{% for k, v in samenvatting %}<strong>{{ k }}:</strong> {{ v }}<br>{% endfor %}</p>
-<p><a href="{{ link }}" style="display:inline-block;background:#0d5c56;color:#fff;padding:12px 20px;text-decoration:none;font-weight:bold">Bekijk en zet aan</a></p>
-<p style="font-size:14px;color:#526765">Heb je dit niet aangevraagd? Dan hoef je niets te doen. We verwijderen je adres na 7 dagen.</p>
-{% endblock %}

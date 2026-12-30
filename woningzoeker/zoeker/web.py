@@ -1,17 +1,15 @@
-"""De website."""
+"""Eigen server: dezelfde site, plus het makelaarsdeel."""
 import hashlib
 import json
 import time
 from collections import defaultdict, deque
 from functools import wraps
 
-from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_from_directory, session, url_for
 from werkzeug.datastructures import MultiDict
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import config, db, filters, mail, meldingen, model, plaatsen
-
-PER_PAGINA = 24
+from . import config, db, export, model
 
 
 def code_hash(code):
@@ -38,28 +36,27 @@ class Limiet:
 
 def maak_app():
     db.init()
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=None)
     app.config.update(SECRET_KEY=config.geheime_sleutel(), MAX_CONTENT_LENGTH=1_000_000,
                       SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True,
                       SESSION_COOKIE_SECURE=config.BASE_URL.startswith("https"))
     if config.ACHTER_PROXY:
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
-    per_ip, per_mail, inlog = Limiet(20, 3600), Limiet(3, 3600), Limiet(10, 900)
+    inlog = Limiet(10, 900)
 
-    app.jinja_env.filters.update(prijs=model.prijs, adres=model.adres, euro=model.euro,
-                                 postcode=lambda p: f"{p[:4]} {p[4:]}".strip() if p else "")
+    app.jinja_env.filters.update(prijs=model.prijs, adres=model.adres, euro=model.euro)
     app.jinja_env.globals.update(
         TYPES=model.TYPES, KENMERKEN=model.KENMERKEN, LABELS=model.LABELS, FASE_TEKST=model.FASE_TEKST,
-        PROVINCIES=plaatsen.PROVINCIES, STRALEN=filters.STRALEN, FREQUENTIES=meldingen.FREQUENTIES,
-        PLAATSEN=plaatsen.LABELS, SITE=config.SITE_NAAM, BASE_URL=config.BASE_URL, CONTACT=config.CONTACT)
+        SITE=config.SITE_NAAM, CONTACT=config.CONTACT)
 
     @app.after_request
     def beveilig(r):
         r.headers["Content-Security-Policy"] = (
-            "default-src 'self'; img-src 'self' https: data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
-        r.headers["Referrer-Policy"] = "no-referrer"  # beheerlinks bevatten een geheim token
+            "default-src 'self'; style-src 'self' https://fonts.googleapis.com; "
+            "font-src https://fonts.gstatic.com; img-src 'self' https: data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        r.headers["Referrer-Policy"] = "no-referrer"
         r.headers["X-Content-Type-Options"] = "nosniff"
-        if request.path.startswith(("/melding/", "/makelaar")):
+        if request.path.startswith("/makelaar"):
             r.headers["Cache-Control"] = "no-store"
             r.headers["X-Robots-Tag"] = "noindex"
         return r
@@ -73,86 +70,19 @@ def maak_app():
 
     @app.get("/")
     def zoeken():
-        f = filters.uit_formulier(request.args)
-        with db.verbinding() as c:
-            alles = [w for w in db.actieve_woningen(c, f["transactie"]) if filters.past(w, f)]
-        sortering = request.args.get("sorteer")
-        if sortering in ("prijs_op", "prijs_af"):
-            teken = 1 if sortering == "prijs_op" else -1
-            alles.sort(key=lambda w: (w["prijs"] is None, teken * (w["prijs"] or 0)))
-        elif sortering == "m2":
-            alles.sort(key=lambda w: -(w["m2"] or 0))
-        paginas = max(1, -(-len(alles) // PER_PAGINA))
-        p = min(max(request.args.get("p", 1, int), 1), paginas)
-        return render_template("zoeken.html", f=f, woningen=alles[(p - 1) * PER_PAGINA:p * PER_PAGINA],
-                               totaal=len(alles), p=p, paginas=paginas, sorteer=sortering,
-                               query=filters.naar_query(f), onbekend=filters.onbekende_plaatsen(f))
+        return send_from_directory(export.SITE, "index.html")
 
-    def frequentie():
-        x = request.form.get("frequentie")
-        return x if x in meldingen.FREQUENTIES else "direct"
+    @app.get("/woningen.json")
+    def woningen():
+        return jsonify(db.publiek() | {"portaal": True})
 
-    @app.route("/melding", methods=["GET", "POST"])
-    def nieuwe_melding():
-        f = filters.uit_formulier(request.values)
-        email = request.form.get("email", "").strip()
-        ctx = dict(f=f, email=email, frequentie=frequentie(), onbekend=filters.onbekende_plaatsen(f))
-        if request.method == "GET":
-            return render_template("melding.html", **ctx)
-        if request.form.get("website"):  # onzichtbaar veld, alleen bots vullen dit in
-            return redirect(url_for("zoeken"))
-        fout = None
-        if not mail.geldig(email):
-            fout = "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
-        elif not request.form.get("akkoord"):
-            fout = "Geef aan dat we je mogen mailen over nieuwe woningen."
-        elif not per_ip.mag(request.remote_addr) or not per_mail.mag(email.lower()):
-            fout = "Er zijn net al meerdere meldingen aangevraagd. Probeer het over een uur opnieuw."
-        else:
-            try:
-                meldingen.aanmelden(email, f, frequentie())
-            except Exception:
-                app.logger.exception("Bevestigingsmail mislukt")
-                fout = "De bevestigingsmail kon niet worden verstuurd. Probeer het later opnieuw."
-        if fout:
-            return render_template("melding.html", fout=fout, **ctx), 400
-        return bericht("Check je mail", f"We hebben een link gestuurd naar {email}. "
-                       "Klik daarop om je melding aan te zetten.")
+    @app.get("/<any('app.js', 'stijl.css'):naam>")
+    def bestand(naam):
+        return send_from_directory(export.SITE, naam)
 
-    def melding_of_404(c, token):
-        return c.execute("SELECT * FROM meldingen WHERE token=?", (token,)).fetchone() or abort(404)
-
-    @app.route("/melding/<token>", methods=["GET", "POST"])
-    def beheer(token):
-        with db.verbinding() as c:
-            m = melding_of_404(c, token)
-            if request.method == "POST":
-                actie = request.form.get("actie")
-                if actie == "bevestig":
-                    c.execute("UPDATE meldingen SET bevestigd=1 WHERE id=?", (m["id"],))
-                    flash("Je melding staat aan. Je krijgt mail zodra er iets past.")
-                elif actie in ("pauze", "hervat"):
-                    c.execute("UPDATE meldingen SET gepauzeerd=? WHERE id=?", (int(actie == "pauze"), m["id"]))
-                    flash("Melding gepauzeerd." if actie == "pauze" else "Melding staat weer aan.")
-                elif actie == "wijzig":
-                    f = filters.uit_formulier(request.form)
-                    c.execute("UPDATE meldingen SET filter=?, frequentie=? WHERE id=?",
-                              (json.dumps(f, ensure_ascii=False), frequentie(), m["id"]))
-                    flash("Je voorkeuren zijn opgeslagen.")
-                return redirect(url_for("beheer", token=token))
-        f = json.loads(m["filter"])
-        return render_template("beheer.html", m=m, f=f, samenvatting=filters.samenvatting(f),
-                               frequentie=m["frequentie"], onbekend=filters.onbekende_plaatsen(f))
-
-    @app.route("/melding/<token>/afmelden", methods=["GET", "POST"])
-    def afmelden(token):
-        # GET vraagt eerst om bevestiging: mailscanners openen links automatisch.
-        with db.verbinding() as c:
-            m = melding_of_404(c, token)
-            if request.method == "GET":
-                return render_template("afmelden.html", m=m)
-            c.execute("DELETE FROM meldingen WHERE id=?", (m["id"],))
-        return bericht("Je bent afgemeld", "Je melding en e-mailadres zijn verwijderd.")
+    @app.get("/plaatsen.json")
+    def plaatsen_json():
+        return send_from_directory(export.PLAATSEN.parent, export.PLAATSEN.name)
 
     # --- Makelaars: woningen aanleveren vóór publicatie op funda ---
 
@@ -218,7 +148,7 @@ def maak_app():
             form = request.form
             try:
                 plaats_woning(mk, {k: v for k, v in form.items() if k != "id"} | {"kenmerken": form.getlist("kenmerken")})
-                flash("Woning geplaatst. Passende zoekers krijgen bericht.")
+                flash("Woning geplaatst. Hij staat nu bovenaan bij Nieuwe woningen.")
                 return redirect(url_for("makelaar"))
             except ValueError as e:
                 flash(str(e), "fout")
@@ -246,9 +176,5 @@ def maak_app():
             return jsonify(id=plaats_woning(mk, ruw)), 201
         except ValueError as e:
             return jsonify(fout=str(e)), 400
-
-    @app.get("/privacy")
-    def privacy():
-        return render_template("privacy.html")
 
     return app
