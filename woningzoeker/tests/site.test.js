@@ -90,6 +90,17 @@ const woningen = [
   await p.selectOption('#label_min', 'B');
   assert.deepEqual(await lijst(), []);
 
+  await p.click('#wis');
+  const funda = () => p.$eval('#funda', (a) => decodeURIComponent(a.href));
+  assert.equal(await funda(), 'https://www.funda.nl/zoeken/koop');
+  await plaats('Den Haag');
+  await plaats('Hengelo (Overijssel)');
+  await p.fill('#prijs_max', '450.000');
+  assert.equal(await funda(), 'https://www.funda.nl/zoeken/koop?selected_area=["den-haag"]&price="0-450000"');
+  assert.match(await p.textContent('#fundauitleg'), /Neemt mee: Den Haag, je prijs\./);
+  await p.click('.seg label:nth-child(2)');
+  assert.match(await funda(), /zoeken\/huur\?/);
+
   assert.deepEqual(fouten, []);
   await b.close();
   console.log('Site: alles goed');

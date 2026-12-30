@@ -6,6 +6,8 @@ Website met nieuwe koop- en huurwoningen, in de stijl van de Rentevergelijker.
 - Tab **Alle woningen**: nieuwe bovenaan, daaronder de rest. Sorteren kan binnen elke groep.
 - **Voorkeuren**: koop/huur, plaatsen met straal, provincie, postcode, prijs, m², perceel, kamers, bouwjaar, type, energielabel, kenmerken en 'nog niet op funda'. Ze blijven bewaard in de browser. Er is geen account en er gaat geen mail uit.
 
+- **Zoek ook op funda**: opent funda in een nieuw tabblad met plaats en prijs ingevuld. Er worden geen gegevens van funda overgenomen.
+
 ## Proberen
 
 ```bash

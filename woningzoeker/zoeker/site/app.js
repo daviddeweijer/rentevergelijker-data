@@ -77,6 +77,20 @@ function past(w, f) {
   return true;
 }
 
+/* ---------- Link naar funda ---------- */
+// Alleen een zoeklink; er worden geen gegevens van funda overgenomen. We geven alleen plaats
+// en prijs mee: van andere filters (en van dubbele plaatsnamen) is de schrijfwijze niet zeker.
+function fundaLink(f) {
+  const mee = gekozen.filter((l) => { const p = plaatsen.get(norm(splits(l)[0])); return p?.length === 1 && !/^'/.test(p[0][0]); });
+  const [, laag, hoog] = f.bereik.find(([v]) => v === 'prijs') || [];
+  const q = [];
+  if (mee.length) q.push('selected_area=' + encodeURIComponent(JSON.stringify(mee.map((l) => norm(l).replace(/ /g, '-')))));
+  if (laag || hoog) q.push('price=' + encodeURIComponent(`"${laag || 0}-${hoog || ''}"`));
+  const delen = [...mee, ...(laag || hoog ? ['je prijs'] : [])];
+  return { url: `https://www.funda.nl/zoeken/${f.transactie}` + (q.length ? '?' + q.join('&') : ''),
+    uitleg: delen.length ? `Neemt mee: ${delen.join(', ')}. Andere voorkeuren stel je op funda zelf in.` : 'Opent funda in een nieuw tabblad. Je voorkeuren stel je daar zelf in.' };
+}
+
 /* ---------- Tonen ---------- */
 let D = null;
 let max = PER_KEER;
@@ -150,6 +164,9 @@ function toon() {
   const onbekend = gekozen.filter((p) => !zoekPlaats(p).length);
   $('#uitleg').textContent = (t === 'nieuw' ? `Nieuw of in prijs verlaagd in de laatste ${D.dagen} dagen. De nieuwste staat bovenaan.` : 'Nieuwe woningen staan altijd bovenaan.')
     + (onbekend.length ? ` We kennen ${onbekend.join(', ')} niet en zoeken daar alleen op de exacte naam.` : '');
+  const funda = fundaLink(f);
+  $('#funda').href = funda.url;
+  $('#fundauitleg').textContent = funda.uitleg;
   const vandaag = nieuws.filter((w) => dag(w.moment) === 'Vandaag').length;
   $('#tegels').innerHTML = [[vandaag, 'Vandaag nieuw', 'hl'], [nieuws.filter((w) => w.fase === 'voor').length, 'Nog niet op funda'], [nieuws.filter((w) => w.verlaagd).length, 'Prijs verlaagd']]
     .map(([v, l, k]) => `<div class="tile ${k || ''}"><span class="v">${v}</span><span class="l">${l}</span></div>`).join('');
