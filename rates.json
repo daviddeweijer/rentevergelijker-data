@@ -1,6 +1,6 @@
 {
  "datum": "2026-12-30",
- "bron": "Woensdag 30-12-2026 (ca. 06:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A opnieuw gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Florius (22-12), Robuust, bunq (17-12) en Vrij Leven (24-12) ongewijzigd. Geen tariefwijzigingen.",
+ "bron": "Woensdag 30-12-2026 (ca. 11:00): kruiscontrole hypotheekrente.nl 10 jaar (36 producten, 170 cellen) en variabel C t/m G en label A (15 producten) opnieuw gelezen (bijgewerkt 30-12): geen nieuwe afwijkingen. ASN-archief: nog steeds tarievenbladen per 30-12 (al verwerkt). Overige officiële bronnen op 30-12 eerder gecontroleerd; geen rentes gewijzigd.",
  "periodes": [
   0,
   5,
@@ -3083,7 +3083,7 @@
   {
    "bank": "GitHub",
    "bron": "add_repo/clone",
-   "uitkomst": "add_repo niet beschikbaar in deze sessie (hulpmiddel niet gevonden). Clone (alleen lezen) lukte; push geweigerd: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set, so the proxy will not inject a credential for it.' / 'fatal: unable to access ... The requested URL returned error: 403'"
+   "uitkomst": "add_repo niet beschikbaar in deze sessie (hulpmiddel niet gevonden, ook niet na verversen). Clone (alleen lezen) lukte; push geweigerd: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set, so the proxy will not inject a credential for it.' / 'fatal: unable to access 'https://github.com/daviddeweijer/rentevergelijker-data.git/': The requested URL returned error: 403' (30-12 ca. 11:00)"
   },
   {
    "bank": "Venn Hypotheken",
@@ -3102,18 +3102,18 @@
   },
   {
    "bank": "Kruiscontrole",
-   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (gelezen ca. 06:00)",
-   "uitkomst": "10 jaar: 36 producten, 170 cellen; enige afwijking bijBouwe t/m 60% (mijn 4,36 vs bron 4,39; bekende kolomafwijking, officiële bijBouwe-tabel van 28-12 gaat voor; open). Variabel C t/m G: 15 producten, alle cellen gelijk; label A: alleen Argenta 0,10 lager (labelkorting op variabel, staat in kortVar)."
+   "bron": "hypotheekrente.nl, 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en label A, bijgewerkt 30-12-2026 (gelezen ca. 11:00)",
+   "uitkomst": "10 jaar: 36 producten, 170 cellen; enige afwijking bijBouwe t/m 60% (mijn 4,36 vs bron 4,39; bekende kolomafwijking, officiële bijBouwe-tabel van 28-12 gaat voor; open). Variabel C t/m G en label A: 15 producten, geen afwijkingen; alleen Argenta heeft labelkorting op variabel (0,10, in kortVar)."
   },
   {
-   "bank": "ASN Bank, Florius, Robuust, bunq, Vrij Leven",
-   "bron": "asnbank.nl hypotheekrente-archief (cloudbrowser, 30-12 ca. 06:00); renteblad Florius per 22-12-2026; robuusthypotheken.nl/home/rentes; mortgages.bunq.com (per 17-12-2026); vrijlevenhypotheek.nl/actuele-rentes (24-12-2026); Florius/Robuust/bunq/Vrij Leven via WebFetch-kopie van 29-12",
-   "uitkomst": "Geen nieuwer ASN-tarievenblad dan per 30-12 (al verwerkt). Florius, Robuust, bunq en Vrij Leven: alle gelezen cellen en overbruggingsrentes (5,00 / 4,90 / 4,90 / 5,10) gelijk aan het bestand."
+   "bank": "ASN Bank, Florius, bunq, Robuust, Vrij Leven",
+   "bron": "asnbank.nl hypotheekrente-archief (cloudbrowser, 30-12 ca. 11:00); Florius renteblad per 22-12-2026; mortgages.bunq.com (per 17-12); robuusthypotheken.nl; vrijlevenhypotheek.nl (30-12 ca. 10:00)",
+   "uitkomst": "Geen nieuwer ASN-tarievenblad dan per 30-12 (al verwerkt). Florius, bunq, Robuust en Vrij Leven gelijk aan het bestand."
   },
   {
    "bank": "Niet opnieuw gecontroleerd",
    "bron": "—",
-   "uitkomst": "Deze ronde (30-12 ca. 06:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
+   "uitkomst": "Deze ronde (30-12 ca. 11:00) niet opnieuw gelezen: ABN AMRO-rentetool, ING, Rabobank, Centraal Beheer, Knab, Vista, bijBouwe, Venn en de opslagen (vormen); ze kloppen met hypotheekrente.nl van 30-12 (10 jaar/variabel) of zijn op 28/29/30-12 officieel bevestigd."
   },
   {
    "bank": "Geen variabele rente voor nieuwe klanten (annuïteit)",
@@ -3127,8 +3127,8 @@
   },
   {
    "bank": "Voorwaarden rente bij passeren",
-   "bron": "Productkaart Tulp Riant Hypotheek 2024 (tulphypotheken.nl); Knab Hypotheek Acceptatiegids 07-09-2026; Productkaart Merius Hypotheken 2021_01; Acceptatiegids Robuust juni 2026; Rentetarieven RegioBank Hypotheken per 1 mei 2025 (regiobank.nl)",
-   "uitkomst": "30-12 (06:00): MUNT opnieuw gezocht: geen nieuwere officiële bron dan de Kifid-uitspraak 2022 (laagste van offerte- en dagrente), betr blijft \"controleren\". 30-12 (03:00): Groene Hart: geen openbare regeling gevonden, regel blijft leeg. Stand: bevestigd uit officiële bron: Knab \"offerte\" (acceptatiegids 07-09-2026), Robuust \"dal\" (acceptatiegids juni 2026), HollandWoont \"dal\" (acceptatiegids juni 2026), RegioBank \"offerte\" (tarievenblad 1-5-2025). Nog \"controleren\": MUNT (alleen Kifid 2022), Merius (productkaart 2021), Tulp Riant (productkaart 2024 zegt offerterente, moneywise.nl laagste), IQWOON, Syntrus Basis/Comfort, Hypotrust Woon Bewust/Elan Plus. Onbekend (geen bron gevonden): Groene Hart, Triodos, Orange Credit, Moneyou."
+   "bron": "Productkaart Tulp Riant Hypotheek 2024 (tulphypotheken.nl); Knab Hypotheek Acceptatiegids 07-09-2026; Productkaart Merius Hypotheken 2021_01; Acceptatiegids Robuust juni 2026; Rentetarieven RegioBank Hypotheken per 1 mei 2025 (regiobank.nl); acceptatiebeleid Triodos hypotheken v3.51 (triodos.nl)",
+   "uitkomst": "30-12 (09:00): Triodos: acceptatiebeleid hypotheken (versie 3.51, nov. 2023, triodos.nl) noemt geen dag-/dalrenteregeling, alleen offerterente als toetsrente; regel blijft leeg, betr \"onbekend\". 30-12 (06:00): MUNT opnieuw gezocht: geen nieuwere officiële bron dan de Kifid-uitspraak 2022 (laagste van offerte- en dagrente), betr blijft \"controleren\". 30-12 (03:00): Groene Hart: geen openbare regeling gevonden, regel blijft leeg. Stand: bevestigd uit officiële bron: Knab \"offerte\" (acceptatiegids 07-09-2026), Robuust \"dal\" (acceptatiegids juni 2026), HollandWoont \"dal\" (acceptatiegids juni 2026), RegioBank \"offerte\" (tarievenblad 1-5-2025). Nog \"controleren\": MUNT (alleen Kifid 2022), Merius (productkaart 2021), Tulp Riant (productkaart 2024 zegt offerterente, moneywise.nl laagste), IQWOON, Syntrus Basis/Comfort, Hypotrust Woon Bewust/Elan Plus. Onbekend (geen bron gevonden): Groene Hart, Triodos, Orange Credit, Moneyou."
   }
  ],
  "overbrugging": {
@@ -3754,8 +3754,8 @@
   "triodos": {
    "regel": null,
    "tekst": "Tweede hypotheek alleen als de eerste ook bij Triodos loopt (behalve een overbruggingshypotheek); verhoging vanaf € 9.000.",
-   "bron": "Triodos Bank Acceptatiebeleid Hypotheken v3.51 (triodos.nl, nov. 2023)",
-   "datum": "2026-12-28",
+   "bron": "acceptatiebeleid hypotheken Triodos v3.51 (nov. 2023, triodos.nl): geen regeling genoemd",
+   "datum": "2026-12-30",
    "betr": "onbekend",
    "geldig": ""
   },
