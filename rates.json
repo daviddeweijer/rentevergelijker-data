@@ -1,6 +1,6 @@
 {
  "datum": "2027-01-01",
- "bron": "Vrijdag 01-01-2027 (ca. 12:56): hercontrole; hypotheekrente.nl 10 jaar en variabel label C t/m G (bijgewerkt 01-01-2027) ongewijzigd t.o.v. de ronde van 11:56. ASN-archief gelezen: geen nieuw blad; laatst verwerkt: Hypotheek per 1-1-2027, Bespaar per 30-12-2026. Vista: nieuwe rentelijst per 4 januari nog niet ingegaan, niet verwerkt. Geen rentes gewijzigd.",
+ "bron": "Vrijdag 01-01-2027 (ca. 17:56): hercontrole; hypotheekrente.nl 10 jaar en variabel label C t/m G en A (bijgewerkt 01-01-2027) ongewijzigd t.o.v. de ronde van 16:56. ASN-archief gelezen: geen nieuw blad (laatst: Hypotheek per 1-1-2027, Bespaar per 30-12-2026). Vista: rentelijst per 4 januari nog niet ingegaan, niet verwerkt. Geen rentes gewijzigd.",
  "periodes": [
   0,
   5,
@@ -3083,7 +3083,7 @@
   {
    "bank": "GitHub",
    "bron": "add_repo/clone",
-   "uitkomst": "01-01-2027 ca. 12:56: add_repo niet beschikbaar (ToolSearch 'select:mcp__claude-code-remote__add_repo': 'No matching deferred tools found'; 'add_repo github repository' vond het niet). Clone zonder add_repo lukte (lezen; laatste commit 1f68709 van 30-12-2026). Push: zie uitkomst van deze ronde (vorige rondes: 403 'not in this session's authorized repository set')."
+   "uitkomst": "01-01-2027 ca. 17:56: add_repo niet beschikbaar (ToolSearch 'select:mcp__claude-code-remote__add_repo' en 'add_repo github repository': 'No matching deferred tools found'; RefreshMcpTools claude-code-remote: geen nieuwe tools). Clone lukte (lezen; origin/main 7397cb3 van 14:14). Push geprobeerd zonder add_repo."
   },
   {
    "bank": "ASN Bank",
@@ -3093,7 +3093,7 @@
   {
    "bank": "Kruiscontrole",
    "bron": "hypotheekrente.nl 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G en A, bijgewerkt 01-01-2027",
-   "uitkomst": "12:56 opnieuw doorgerekend: geen wijzigingen t.o.v. 11:56. 10 jaar: klopt op 0,01 behalve (1) Knab: bron 4,34/4,44/4,59 vs ons 4,26/4,36/4,51 (NHG/60/80), check 'deels'; (2) bijBouwe Vooruit: bron NHG 4,10 / ≤60 4,39 vs ons 4,04/4,36, check 'deels'; (3) Tulp Riant NHG: bron 4,27 vs ons 4,07; tulphypotheken.nl (per 17-12-2026) geeft 4,07: officieel aangehouden. Variabel C t/m G: alle tarieven gelijk aan de vorige ronde; afwijkingen Robuust, Rabobank Plus en NN t.o.v. hun officiële sites blijven (officieel aangehouden). kortVar (Argenta) ongewijzigd."
+   "uitkomst": "17:56 opnieuw doorgerekend: geen wijzigingen t.o.v. 16:56 (10 jaar, variabel C t/m G en A identiek). 10 jaar: klopt op 0,01 behalve (1) Knab: bron 4,34/4,44/4,59 vs ons 4,26/4,36/4,51 (NHG/60/80), check 'deels'; (2) bijBouwe Vooruit: bron NHG 4,10 / ≤60 4,39 vs ons 4,04/4,36, check 'deels'; (3) Tulp Riant NHG: bron 4,27 vs ons 4,07; tulphypotheken.nl (per 17-12-2026) geeft 4,07: officieel aangehouden. Variabel C t/m G: alle tarieven gelijk aan de vorige ronde; afwijkingen Robuust, Rabobank Plus en NN t.o.v. hun officiële sites blijven (officieel aangehouden). kortVar (Argenta) ongewijzigd."
   },
   {
    "bank": "Vista Hypotheken",
