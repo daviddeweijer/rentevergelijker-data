@@ -42,6 +42,10 @@
     [
      12,
      "12 maanden of langer"
+    ],
+    [
+     18,
+     "18 maanden"
     ]
    ]
   },
@@ -85,6 +89,10 @@
     [
      "15",
      "15% per jaar"
+    ],
+    [
+     "10",
+     "10% per jaar"
     ]
    ]
   },
@@ -117,6 +125,10 @@
     [
      "ja",
      "Ja, automatisch"
+    ],
+    [
+     "nee",
+     "Nee"
     ]
    ]
   },
@@ -460,6 +472,97 @@
    "url": "https://hypotheekcompany.nl/wp-content/uploads/2026/01/vista-hypothekengids-2026.pdf",
    "soort": "kopie",
    "gelezen": "2027-01-01"
+  },
+  "asrp": {
+   "naam": "a.s.r. productkaart ASR Hypotheek",
+   "versie": "juli 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/11/asr-hypotheek-productkaart-asr-hypotheek-juli-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "asrs": {
+   "naam": "a.s.r. productkaart Startershypotheek",
+   "versie": "april 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/09/asr-hypotheek-productkaart-welthuis-startershypotheek-april-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "asnr": {
+   "naam": "ASN Bank regels hypotheek",
+   "versie": "versie 11.0, 1 januari 2027",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2027/01/asn-hypotheek-regels-voor-het-accepteren-en-verstrekken-van-een-hypotheek-1-januari-2027.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "asnb": {
+   "naam": "ASN Bank regels Bespaarhypotheek",
+   "versie": "1 januari 2027",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2027/01/asn-hypotheek-regels-voor-het-accepteren-verstrekken-en-wijzigen-van-een-bespaarhypotheek-1-januari-2027.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "bbp": {
+   "naam": "bijBouwe productkaart Vooruit",
+   "versie": "oktober 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/10/bijbouwe-hypotheek-productkaart-vooruit-hypotheek-oktober-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "bbv": {
+   "naam": "bijBouwe verschillen Basis en Vooruit",
+   "versie": "augustus 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/10/bijbouwe-hypotheek-verschillendocument-basis-en-vooruit-hypotheek-augustus-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "wb": {
+   "naam": "Hypotrust Woon Bewust acceptatiekader",
+   "versie": "juli 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/10/hypotrust-hypotheek-woon-bewust-acceptatiegids-juli-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "elan": {
+   "naam": "Hypotrust Elan Plus acceptatiegids",
+   "versie": "januari 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/09/hypotrust-hypotheek-elan-plus-acceptatiegids-januari-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "flo": {
+   "naam": "Florius voorwaarden Profijt Hypotheek",
+   "versie": "11 oktober 2026",
+   "url": "https://www.florius.nl/-/media/florius/files/formulieren/voorwaarden/voorwaarden-profijt-hypotheek-11-okt-2026.pdf",
+   "soort": "bank",
+   "gelezen": "2027-01-01"
+  },
+  "raba": {
+   "naam": "Rabobank acceptatiebeleid",
+   "versie": "14 september 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/09/rabobank-hypotheek-acceptatiegids-14-september-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "rabp": {
+   "naam": "Rabobank productgids",
+   "versie": "juni 2026",
+   "url": "https://www.zelfhypotheekafsluiten.nl/Uploads/geldverstrekkers/2026/09/rabobank-hypotheek-productgids-hypotheken-juni-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "inga": {
+   "naam": "ING acceptatiebeleid",
+   "versie": "januari 2026 (er is een nieuwere uit oktober 2026)",
+   "url": "https://hypotheekcompany.nl/wp-content/uploads/2025/12/ING-acc-beleid-jan-2026.pdf",
+   "soort": "kopie",
+   "gelezen": "2027-01-01"
+  },
+  "ingn": {
+   "naam": "ING nieuwsbericht aflossingsvrij",
+   "versie": "28 mei 2026, geldt sinds 23 juli 2026",
+   "url": "https://nieuws.ing.nl/nl-NL/266100-ing-past-acceptatiebeleid-aflossingsvrije-hypotheken-aan/",
+   "soort": "bank",
+   "gelezen": "2027-01-01"
   }
  },
  "producten": [
@@ -484,7 +587,9 @@
      "s": "r"
     }
    },
-   "let": [],
+   "let": [
+    "De productkaart ASR Hypotheek van juli 2026 noemt dit product niet apart. Vraag na of dezelfde voorwaarden gelden."
+   ],
    "afwijking": []
   },
   {
@@ -495,10 +600,10 @@
    "cel": {
     "pas": {
      "w": "offerte",
-     "t": "De rente uit de offerte staat vast.",
+     "t": "De rente in de hypotheekofferte geldt bij passeren.",
      "p": "",
-     "b": "rv",
-     "s": "r"
+     "b": "asrp",
+     "s": "g"
     },
     "opslag": {
      "w": null,
@@ -506,9 +611,67 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "geldig": {
+     "w": 12,
+     "t": "90 dagen, te verlengen met 270 dagen. Gelijk voor bestaande bouw en nieuwbouw.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "kosten": {
+     "w": null,
+     "t": "0,005% per verlengde dag, alleen als de rente is gestegen.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "risico": {
+     "w": "ja",
+     "t": "Ja, bij aflossen. Bij waardestijging kan het met een taxatierapport of desktoptaxatie.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "max": {
+     "w": 1000000,
+     "t": "€ 1.000.000, tot 100% van de marktwaarde.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Tot 100% van de marktwaarde.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Tot 106% van de marktwaarde. Verduurzamingshypotheek tot € 65.000 met een depot van 24 maanden.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "aflos": {
+     "w": "10",
+     "t": "10% van het oorspronkelijke leningdeel per kalenderjaar.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
+    },
+    "avrij": {
+     "w": "50",
+     "t": "Maximaal 50% van de marktwaarde.",
+     "p": "",
+     "b": "asrp",
+     "s": "g"
     }
    },
-   "let": [],
+   "let": [
+    "Teken het renteaanbod en de offerte binnen 15 dagen."
+   ],
    "afwijking": []
   },
   {
@@ -519,13 +682,66 @@
    "cel": {
     "pas": {
      "w": "offerte",
-     "t": "De rente uit de offerte staat vast.",
+     "t": "De rente in de hypotheekofferte geldt bij passeren.",
      "p": "",
-     "b": "rv",
-     "s": "r"
+     "b": "asrs",
+     "s": "g"
+    },
+    "geldig": {
+     "w": 12,
+     "t": "90 dagen, te verlengen met 270 dagen. Gelijk voor bestaande bouw en nieuwbouw.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "kosten": {
+     "w": null,
+     "t": "0,005% per verlengde dag, alleen als de rente is gestegen.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "risico": {
+     "w": "ja",
+     "t": "Ja, bij aflossen. Bij waardestijging kan het met een taxatierapport of desktoptaxatie.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "max": {
+     "w": 1000000,
+     "t": "€ 1.000.000, tot 100% van de marktwaarde.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Tot 100% van de marktwaarde.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Tot 106% van de marktwaarde. Verduurzamingshypotheek tot € 65.000 met een depot van 24 maanden.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
+    },
+    "aflos": {
+     "w": "15",
+     "t": "15% van de oorspronkelijke lening per kalenderjaar.",
+     "p": "",
+     "b": "asrs",
+     "s": "g"
     }
    },
-   "let": [],
+   "let": [
+    "Alleen voor starters. Looptijd 40 jaar.",
+    "Combineren met een aflossingsvrij deel of verschillende rentevaste periodes kan niet.",
+    "Een deel van de rente is mogelijk niet aftrekbaar."
+   ],
    "afwijking": []
   },
   {
@@ -549,7 +765,9 @@
      "s": "r"
     }
    },
-   "let": [],
+   "let": [
+    "De productkaart ASR Hypotheek van juli 2026 noemt dit product niet apart. Vraag na of dezelfde voorwaarden gelden."
+   ],
    "afwijking": []
   },
   {
@@ -573,7 +791,9 @@
      "s": "r"
     }
    },
-   "let": [],
+   "let": [
+    "De productkaart ASR Hypotheek van juli 2026 noemt dit product niet apart. Vraag na of dezelfde voorwaarden gelden."
+   ],
    "afwijking": []
   },
   {
@@ -964,10 +1184,75 @@
      "p": "",
      "b": "asn",
      "s": "g"
+    },
+    "geldig": {
+     "w": 12,
+     "t": "12 maanden bestaande bouw, 18 maanden nieuwbouw, vanaf de datum van de aanvraag. Het renteaanbod zelf is 4 weken geldig.",
+     "p": "nieuw in deze versie",
+     "b": "asnb",
+     "s": "g"
+    },
+    "avrij": {
+     "w": "30",
+     "t": "Maximaal 30% van de marktwaarde voor een nieuwe aflossingsvrije hypotheek.",
+     "p": "par. 9.5",
+     "b": "asnb",
+     "s": "g"
+    },
+    "min": {
+     "w": 0,
+     "t": "Geen minimumbedrag, ook niet bij een verhoging.",
+     "p": "par. 9.2",
+     "b": "asnb",
+     "s": "g"
+    },
+    "max": {
+     "w": 3000000,
+     "t": "€ 3.000.000. Boven € 2.000.000 maximaal 90% van de marktwaarde.",
+     "p": "par. 9.2",
+     "b": "asnb",
+     "s": "g"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "ASN verstrekt nooit een hypotheek achter een andere bank.",
+     "p": "hfst. 9",
+     "b": "asnb",
+     "s": "g"
+    },
+    "consump": {
+     "w": "ja",
+     "t": "Tot 90% van de marktwaarde, annuïtair of lineair afgelost. Niet voor zakelijke doelen.",
+     "p": "par. 9.7",
+     "b": "asnb",
+     "s": "g"
+    },
+    "depot": {
+     "w": null,
+     "t": "Bestaande bouw 1 jaar, automatisch met 1 jaar verlengd. Nieuwbouw 2 jaar, onder voorwaarden 1 jaar langer.",
+     "p": "par. 8.4",
+     "b": "asnb",
+     "s": "g"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "18 maanden bestaande bouw, 30 maanden nieuwbouw. Verkocht: 99% van de koopsom. Niet verkocht: 95% van de taxatiewaarde.",
+     "p": "par. 9.6",
+     "b": "asnb",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Label E, F of G met NHG: standaard € 20.000 voor energiebesparing in de hypotheek, tenzij je ervan afziet.",
+     "p": "par. 9.4",
+     "b": "asnb",
+     "s": "g"
     }
    },
    "let": [
-    "Rentemiddeling is bij de Bespaarhypotheek niet mogelijk."
+    "Rentemiddeling is bij de Bespaarhypotheek niet mogelijk.",
+    "Wijzigt de aanvraag door de aangeleverde stukken, dan kan de rente veranderen.",
+    "Funderingsrisico D of E: een QuickScan is verplicht."
    ],
    "afwijking": []
   },
@@ -997,10 +1282,75 @@
      "p": "",
      "b": "asn",
      "s": "g"
+    },
+    "geldig": {
+     "w": 12,
+     "t": "12 maanden bestaande bouw, 18 maanden nieuwbouw, vanaf de datum van de aanvraag. Het renteaanbod zelf is 4 weken geldig.",
+     "p": "par. 1.2",
+     "b": "asnr",
+     "s": "g"
+    },
+    "avrij": {
+     "w": "30",
+     "t": "Maximaal 30% van de marktwaarde voor een nieuwe aflossingsvrije hypotheek.",
+     "p": "par. 10.5",
+     "b": "asnr",
+     "s": "g"
+    },
+    "min": {
+     "w": 0,
+     "t": "Geen minimumbedrag, ook niet bij een verhoging.",
+     "p": "par. 10.2",
+     "b": "asnr",
+     "s": "g"
+    },
+    "max": {
+     "w": 3000000,
+     "t": "€ 3.000.000. Boven € 2.000.000 maximaal 90% van de marktwaarde.",
+     "p": "par. 10.2",
+     "b": "asnr",
+     "s": "g"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "ASN verstrekt nooit een hypotheek achter een andere bank.",
+     "p": "hfst. 10",
+     "b": "asnr",
+     "s": "g"
+    },
+    "consump": {
+     "w": "ja",
+     "t": "Tot 90% van de marktwaarde, annuïtair of lineair afgelost. Niet voor zakelijke doelen.",
+     "p": "par. 10.9",
+     "b": "asnr",
+     "s": "g"
+    },
+    "depot": {
+     "w": null,
+     "t": "Bestaande bouw 1 jaar, automatisch met 1 jaar verlengd. Nieuwbouw 2 jaar, onder voorwaarden 1 jaar langer.",
+     "p": "par. 9.4",
+     "b": "asnr",
+     "s": "g"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "18 maanden bestaande bouw, 30 maanden nieuwbouw. Verkocht: 99% van de koopsom. Niet verkocht: 95% van de taxatiewaarde.",
+     "p": "par. 10.6",
+     "b": "asnr",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Label E, F of G met NHG: standaard € 20.000 voor energiebesparing in de hypotheek, tenzij je ervan afziet.",
+     "p": "par. 10.4",
+     "b": "asnr",
+     "s": "g"
     }
    },
    "let": [
-    "Rentemiddeling kan bij veel ASN-hypotheken, maar niet bij alle."
+    "Rentemiddeling kan bij veel ASN-hypotheken, maar niet bij alle.",
+    "Wijzigt de aanvraag door de aangeleverde stukken, dan kan de rente veranderen.",
+    "Funderingsrisico D of E: een QuickScan is verplicht."
    ],
    "afwijking": []
   },
@@ -1114,7 +1464,7 @@
    "id": "bijbouwe-bb-basic",
    "bank": "bijBouwe",
    "product": "BB Basic",
-   "bestaand": false,
+   "bestaand": true,
    "cel": {
     "pas": {
      "w": "offerte",
@@ -1129,10 +1479,51 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "annul": {
+     "w": "kosten",
+     "t": "1% van de hoofdsom als je na het ingaan van de verlenging afziet.",
+     "p": "p. 2",
+     "b": "bbv",
+     "s": "g"
+    },
+    "risico": {
+     "w": "nee",
+     "t": "Nee, niet automatisch.",
+     "p": "p. 1",
+     "b": "bbv",
+     "s": "g"
+    },
+    "max": {
+     "w": 1000000,
+     "t": "€ 1.000.000 inclusief overbrugging. Verhogen tot maximaal € 175.000.",
+     "p": "p. 1",
+     "b": "bbv",
+     "s": "g"
+    },
+    "consump": {
+     "w": "nee",
+     "t": "Niet mogelijk.",
+     "p": "p. 1",
+     "b": "bbv",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Geen groen leningdeel.",
+     "p": "p. 1",
+     "b": "bbv",
+     "s": "g"
     }
    },
-   "let": [],
-   "afwijking": []
+   "let": [
+    "Alleen voor bestaande klanten die hun hypotheek aanpassen.",
+    "Rentevaste periodes combineren binnen één aanvraag kan niet.",
+    "Desktoptaxatie is niet toegestaan."
+   ],
+   "afwijking": [
+    "Rentevergelijk vermeldt niet dat dit product alleen voor bestaande klanten is."
+   ]
   },
   {
    "id": "bijbouwe-bb-vooruit",
@@ -1143,9 +1534,9 @@
     "pas": {
      "w": "offerte",
      "t": "De rente uit de offerte staat vast.",
-     "p": "",
-     "b": "rv",
-     "s": "r"
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
     },
     "opslag": {
      "w": null,
@@ -1156,28 +1547,92 @@
     },
     "risico": {
      "w": "ja",
-     "t": "Ja, de risicoklasse daalt automatisch als je aflost.",
-     "p": "",
-     "b": "bb",
+     "t": "Ja, elke maand automatisch gecontroleerd.",
+     "p": "p. 1",
+     "b": "bbv",
      "s": "g"
     },
     "consump": {
      "w": "ja",
-     "t": "Consumptief verhogen mag, niet met NHG.",
-     "p": "",
-     "b": "bb",
+     "t": "Overwaarde consumptief gebruiken mag, zonder NHG.",
+     "p": "p. 3",
+     "b": "bbp",
      "s": "g"
     },
     "energie": {
      "w": null,
-     "t": "Scherpere rente voor een verduurzamingsleningdeel.",
-     "p": "",
-     "b": "bb",
+     "t": "Groen leningdeel met een aparte rente. Tot 106% van de marktwaarde.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "geldig": {
+     "w": 6,
+     "t": "Bestaande bouw 4 + 2 maanden. Nieuwbouw 4 + 8 maanden.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "annul": {
+     "w": "kosten",
+     "t": "€ 500 als je na het ingaan van de verlenging afziet.",
+     "p": "p. 2",
+     "b": "bbv",
+     "s": "g"
+    },
+    "aflos": {
+     "w": "10",
+     "t": "10% van de oorspronkelijke hoofdsom per jaar. Uitzonderingen onder meer bij verkoop, overlijden en overwaarde uit de vorige woning.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "verhuis": {
+     "w": 6,
+     "t": "Vooraf of uiterlijk 6 maanden na verkoop.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "avrij": {
+     "w": "50",
+     "t": "Maximaal 50% van de marktwaarde.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "min": {
+     "w": null,
+     "t": "Verhoging vanaf € 5.000. Het minimum voor een eerste hypotheek is niet vermeld.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "max": {
+     "w": 1200000,
+     "t": "€ 1.200.000.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "Verkocht: waarde min 2% min hypotheekschuld. Niet verkocht: 90% min hypotheekschuld, met 6 maanden dubbele lasten.",
+     "p": "p. 3",
+     "b": "bbp",
+     "s": "g"
+    },
+    "orv": {
+     "w": "deels",
+     "t": "Alleen boven 80% van de marktwaarde, bij 70 jaar of ouder en als dat inkomen nodig is.",
+     "p": "p. 3",
+     "b": "bbp",
      "s": "g"
     }
    },
    "let": [
-    "bijBouwe schrijft in een blog over een 30%-grens voor aflossingsvrij in 2026. Controleer het maximum in de acceptatiehandleiding."
+    "Rentemiddeling is niet mogelijk.",
+    "Een restschuld meefinancieren kan niet."
    ],
    "afwijking": []
   },
@@ -1410,10 +1865,10 @@
    "cel": {
     "pas": {
      "w": "offerte",
-     "t": "De rente uit de offerte staat vast.",
-     "p": "",
-     "b": "rv",
-     "s": "r"
+     "t": "Je betaalt de rente uit de offerte.",
+     "p": "art. 6.1",
+     "b": "flo",
+     "s": "s"
     },
     "opslag": {
      "w": null,
@@ -1431,7 +1886,8 @@
     }
    },
    "let": [
-    "De meedaal-optie hoort bij Profijt twaalf, niet bij dit product."
+    "De meedaal-optie hoort bij Profijt twaalf, niet bij dit product.",
+    "Een vergelijkingssite noemt sinds oktober 2026 een geldigheid van 18 maanden. Dat is nog niet bij Florius bevestigd."
    ],
    "afwijking": []
   },
@@ -1444,9 +1900,9 @@
     "pas": {
      "w": "laagste",
      "t": "Je krijgt de laagste van de offerterente en de dagrente bij passeren. Dit heet de meedaal-optie.",
-     "p": "",
-     "b": "rv",
-     "s": "r"
+     "p": "art. 6.1",
+     "b": "flo",
+     "s": "s"
     },
     "opslag": {
      "w": null,
@@ -1612,10 +2068,10 @@
    "cel": {
     "pas": {
      "w": "offerte",
-     "t": "De rente uit de offerte staat vast.",
-     "p": "",
-     "b": "rv",
-     "s": "r"
+     "t": "Offerterente.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
     },
     "opslag": {
      "w": null,
@@ -1623,12 +2079,120 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "geldig": {
+     "w": 6,
+     "t": "4 maanden, te verlengen met 2 maanden na het getekende aanbod.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "annul": {
+     "w": "kosten",
+     "t": "1% van de hoofdsom bij annulering na verlenging.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "aflos": {
+     "w": "10",
+     "t": "10% van de oorspronkelijke hoofdsom per kalenderjaar.",
+     "p": "p. 15",
+     "b": "elan",
+     "s": "s"
+    },
+    "verhuis": {
+     "w": null,
+     "t": "Mogelijk. De termijn is niet uitgelezen.",
+     "p": "p. 16",
+     "b": "elan",
+     "s": "s"
+    },
+    "avrij": {
+     "w": "50",
+     "t": "50% van de marktwaarde.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "min": {
+     "w": 37500,
+     "t": "Minimaal € 37.500. Verhoging vanaf € 12.500.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "max": {
+     "w": 1250000,
+     "t": "€ 1.250.000. Inclusief overbrugging € 2.250.000.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "Niet mogelijk.",
+     "p": "p. 16",
+     "b": "elan",
+     "s": "s"
+    },
+    "consump": {
+     "w": "ja",
+     "t": "Mogelijk.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "verhuur": {
+     "w": null,
+     "t": "Gedeeltelijke of tijdelijke verhuur mag niet. Huurinkomsten tellen niet mee.",
+     "p": "p. 7-9",
+     "b": "elan",
+     "s": "s"
+    },
+    "depot": {
+     "w": null,
+     "t": "9 maanden met rente, twee keer 6 maanden verlengen zonder rente. Maximaal 20% van de waarde en € 125.000.",
+     "p": "p. 10-11",
+     "b": "elan",
+     "s": "s"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "12 maanden. Verkocht: verkoopprijs min 2% min lening. Niet verkocht: 88% min lening. Minimaal € 10.000.",
+     "p": "p. 11",
+     "b": "elan",
+     "s": "s"
+    },
+    "orv": {
+     "w": "nee",
+     "t": "Niet verplicht.",
+     "p": "p. 2",
+     "b": "elan",
+     "s": "s"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Minimaal 36 maanden zelfstandig. Horeca wordt niet geaccepteerd.",
+     "p": "p. 5",
+     "b": "elan",
+     "s": "s"
+    },
+    "energie": {
+     "w": null,
+     "t": "Energiebesparende voorzieningen tot € 9.000.",
+     "p": "p. 10",
+     "b": "elan",
+     "s": "s"
     }
    },
    "let": [
-    "Er is een acceptatiegids van januari 2026. Die is nog niet verwerkt."
+    "Niet mogelijk met NHG of voor nieuwbouw.",
+    "Execution only en het meefinancieren van een restschuld kunnen niet."
    ],
-   "afwijking": []
+   "afwijking": [
+    "Rentevergelijk toont een opslag met NHG. Volgens de gids van januari 2026 kan dit product niet met NHG."
+   ]
   },
   {
    "id": "hypotrust-vrij-leven-hypotheek",
@@ -1757,14 +2321,14 @@
    "id": "hypotrust-woon-bewust-hypotheek",
    "bank": "Hypotrust",
    "product": "Woon Bewust Hypotheek",
-   "bestaand": false,
+   "bestaand": true,
    "cel": {
     "pas": {
      "w": "dalacc",
-     "t": "Dalrente tot ondertekening van het aanbod, binnen de acceptatietermijn van 21 dagen.",
-     "p": "",
-     "b": "rv",
-     "s": "r"
+     "t": "Tot je de garantieverklaring tekent, mag je binnen 3 weken kiezen voor een nieuwere rentelijst. Daarna is de offerterente de passeerrente.",
+     "p": "1.11 en 1.17",
+     "b": "wb",
+     "s": "g"
     },
     "opslag": {
      "w": null,
@@ -1772,12 +2336,94 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "geldig": {
+     "w": 6,
+     "t": "4 maanden. Verlengen na het getekende aanbod: 2 maanden bestaande bouw, 4 maanden nieuwbouw.",
+     "p": "1.12 en 1.16",
+     "b": "wb",
+     "s": "g"
+    },
+    "kosten": {
+     "w": null,
+     "t": "Geen bereidstellingsprovisie.",
+     "p": "1.14",
+     "b": "wb",
+     "s": "g"
+    },
+    "annul": {
+     "w": "kosten",
+     "t": "Vóór verlenging geen kosten. Na verlenging 0,5% van de hoofdsom.",
+     "p": "1.15",
+     "b": "wb",
+     "s": "g"
+    },
+    "aflos": {
+     "w": "10",
+     "t": "10% van de oorspronkelijke hoofdsom per kalenderjaar.",
+     "p": "15.1",
+     "b": "wb",
+     "s": "g"
+    },
+    "verhuis": {
+     "w": 6,
+     "t": "De nieuwe hypotheek passeert binnen 6 maanden na aflossing.",
+     "p": "15.5",
+     "b": "wb",
+     "s": "g"
+    },
+    "avrij": {
+     "w": "50",
+     "t": "50% van de marktwaarde. Omzetten naar aflossingsvrij kan niet.",
+     "p": "1.4",
+     "b": "wb",
+     "s": "g"
+    },
+    "min": {
+     "w": 70000,
+     "t": "Minimaal € 70.000. Geen minimum voor een verhoging.",
+     "p": "1.5-1.6",
+     "b": "wb",
+     "s": "g"
+    },
+    "max": {
+     "w": 1000000,
+     "t": "€ 1.000.000 zonder NHG. Met NHG de NHG-grens.",
+     "p": "1.7",
+     "b": "wb",
+     "s": "g"
+    },
+    "consump": {
+     "w": "ja",
+     "t": "Zonder NHG tot 85% van de marktwaarde.",
+     "p": "1.8",
+     "b": "wb",
+     "s": "g"
+    },
+    "orv": {
+     "w": "nee",
+     "t": "Niet verplicht.",
+     "p": "1.9",
+     "b": "wb",
+     "s": "g"
+    },
+    "energie": {
+     "w": null,
+     "t": "Groen leningdeel tot € 25.000.",
+     "p": "1.7",
+     "b": "wb",
+     "s": "g"
     }
    },
    "let": [
-    "Er is een acceptatiegids van juli 2026. Die is nog niet verwerkt."
+    "Niet meer voor nieuwe klanten, behalve via de doorgeef- of verhuisregeling.",
+    "Zonder NHG maximaal 85% van de marktwaarde.",
+    "Bij een relatiebreuk kan maar één partner de rente meenemen.",
+    "Bijzonder: doorgeefregeling, waarmee de koper je rente kan overnemen."
    ],
-   "afwijking": []
+   "afwijking": [
+    "Rentevergelijk vermeldt niet dat nieuwe klanten dit product niet meer kunnen aanvragen."
+   ]
   },
   {
    "id": "ing-hypotheek",
@@ -1791,6 +2437,62 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "avrij": {
+     "w": "30",
+     "t": "Sinds 23 juli 2026 maximaal 30% van de woningwaarde, met een maximumbedrag dat afhangt van die waarde.",
+     "p": "",
+     "b": "ingn",
+     "s": "s"
+    },
+    "min": {
+     "w": 0,
+     "t": "Geen minimumbedrag.",
+     "p": "par. 5.1",
+     "b": "inga",
+     "s": "s"
+    },
+    "max": {
+     "w": 99999999,
+     "t": "Geen maximumbedrag. Tot 100% van de marktwaarde.",
+     "p": "par. 5.1 en 6.1",
+     "b": "inga",
+     "s": "s"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "Niet mogelijk, behalve bij overbrugging.",
+     "p": "par. 5.4",
+     "b": "inga",
+     "s": "s"
+    },
+    "depot": {
+     "w": null,
+     "t": "2 jaar, één keer met 1 jaar te verlengen. Je betaalt alleen rente over het opgenomen bedrag.",
+     "p": "par. 4.5",
+     "b": "inga",
+     "s": "s"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "Alleen samen met een nieuwe ING-hypotheek, op maximaal één te verkopen woning.",
+     "p": "par. 5.7",
+     "b": "inga",
+     "s": "s"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Gemiddelde winst van 3 jaar, met het laatste jaar als maximum. Startende ondernemers hebben aparte regels.",
+     "p": "par. 2.3",
+     "b": "inga",
+     "s": "s"
+    },
+    "energie": {
+     "w": null,
+     "t": "Tot 106% van de marktwaarde bij energiebesparende maatregelen.",
+     "p": "par. 6.1.3",
+     "b": "inga",
+     "s": "s"
     }
    },
    "let": [
@@ -2780,10 +3482,10 @@
    "cel": {
     "pas": {
      "w": "offerte",
-     "t": "De rente uit de offerte staat vast. Dat geldt ook bij verlenging van de rentevaste periode.",
+     "t": "De rente in de offerte staat vast. Dat geldt ook bij verlenging van de rentevaste periode.",
      "p": "",
-     "b": "rv",
-     "s": "r"
+     "b": "rabp",
+     "s": "s"
     },
     "opslag": {
      "w": null,
@@ -2791,6 +3493,76 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "geldig": {
+     "w": 12,
+     "t": "12 maanden na de datum van het renteaanbod.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "annul": {
+     "w": "kosten",
+     "t": "Er gelden annuleringskosten. Het bedrag is niet uitgelezen.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "aflos": {
+     "w": "10",
+     "t": "10% per kalenderjaar.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "depot": {
+     "w": null,
+     "t": "Maximaal 2 jaar. De rentevergoeding blijft die hele periode gelijk.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "12 maanden bestaande bouw, 24 maanden nieuwbouw. Altijd met Plusvoorwaarden. Verkocht: verkoopprijs min 2% min leningen.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "avrij": {
+     "w": "30",
+     "t": "Maximaal 30% van de marktwaarde én maximaal € 150.000.",
+     "p": "par. 1.1.3",
+     "b": "raba",
+     "s": "s"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "Niet toegestaan, behalve bij overbrugging.",
+     "p": "par. 5.1.1",
+     "b": "raba",
+     "s": "s"
+    },
+    "verhuur": {
+     "w": null,
+     "t": "Gedeeltelijke verhuur kan alleen met Plusvoorwaarden. Huurinkomsten tellen mee tot 50% van het toetsinkomen.",
+     "p": "par. 3.10 en 5.5.15",
+     "b": "raba",
+     "s": "s"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Inkomensverklaring. Bij een aandelenbelang tot 25% gelden de regels voor loondienst.",
+     "p": "par. 3.2",
+     "b": "raba",
+     "s": "s"
+    },
+    "energie": {
+     "w": null,
+     "t": "Tot 106% van de marktwaarde bij energiebesparende maatregelen.",
+     "p": "par. 1.3",
+     "b": "raba",
+     "s": "s"
     }
    },
    "let": [],
@@ -2804,10 +3576,10 @@
    "cel": {
     "pas": {
      "w": "laagste",
-     "t": "Je krijgt de laagste van de offerterente en de dagrente bij passeren.",
+     "t": "De offerterente staat niet vast: is de rente bij passeren lager, dan krijg je die.",
      "p": "",
-     "b": "rv",
-     "s": "r"
+     "b": "rabp",
+     "s": "s"
     },
     "opslag": {
      "w": null,
@@ -2815,10 +3587,81 @@
      "p": "",
      "b": "rv",
      "s": "r"
+    },
+    "geldig": {
+     "w": 18,
+     "t": "18 maanden na de datum van het renteaanbod.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "annul": {
+     "w": "geen",
+     "t": "Geen annuleringskosten.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "aflos": {
+     "w": "20",
+     "t": "20% per kalenderjaar.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "depot": {
+     "w": null,
+     "t": "Maximaal 2 jaar. De rentevergoeding blijft die hele periode gelijk.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "overbrug": {
+     "w": null,
+     "t": "12 maanden bestaande bouw, 24 maanden nieuwbouw. Altijd met Plusvoorwaarden. Verkocht: verkoopprijs min 2% min leningen.",
+     "p": "",
+     "b": "rabp",
+     "s": "s"
+    },
+    "avrij": {
+     "w": "30",
+     "t": "Maximaal 30% van de marktwaarde én maximaal € 150.000.",
+     "p": "par. 1.1.3",
+     "b": "raba",
+     "s": "s"
+    },
+    "tweede": {
+     "w": "nee",
+     "t": "Niet toegestaan, behalve bij overbrugging.",
+     "p": "par. 5.1.1",
+     "b": "raba",
+     "s": "s"
+    },
+    "verhuur": {
+     "w": null,
+     "t": "Gedeeltelijke verhuur kan, tot 85% van de waarde. Huurinkomsten tellen mee tot 50% van het toetsinkomen.",
+     "p": "par. 3.10 en 5.5.15",
+     "b": "raba",
+     "s": "s"
+    },
+    "zzp": {
+     "w": null,
+     "t": "Inkomensverklaring. Bij een aandelenbelang tot 25% gelden de regels voor loondienst.",
+     "p": "par. 3.2",
+     "b": "raba",
+     "s": "s"
+    },
+    "energie": {
+     "w": null,
+     "t": "Tot 106% van de marktwaarde bij energiebesparende maatregelen.",
+     "p": "par. 1.3",
+     "b": "raba",
+     "s": "s"
     }
    },
    "let": [
-    "Ook bij verlenging van de rentevaste periode krijg je de lagere rente als die op de ingangsdatum lager is."
+    "Ook bij verlenging van de rentevaste periode krijg je de lagere rente als die op de ingangsdatum lager is.",
+    "Bij aflossingsvrij met Plusvoorwaarden is rentemiddeling in sommige gevallen mogelijk."
    ],
    "afwijking": []
   },
@@ -3575,6 +4418,10 @@
   }
  ],
  "wijzigingen": [
+  {
+   "datum": "2027-01-01",
+   "tekst": "Tweede zoekronde: bankdocumenten verwerkt van a.s.r., ASN Bank (regels per 1 januari 2027), bijBouwe, Florius, Hypotrust Woon Bewust en Elan Plus, ING en Rabobank. Woon Bewust en bijBouwe Basis staan nu op alleen bestaande klanten."
+  },
   {
    "datum": "2027-01-01",
    "tekst": "Eerste versie. Alle producten uit Rentevergelijk overgenomen en de gelezen bankdocumenten verwerkt."
