@@ -1,6 +1,6 @@
 {
  "datum": "2027-01-02",
- "bron": "Zaterdag 02-01-2027 (ca. 13:00): hercontrole; hypotheekrente.nl 10 jaar (label A) en variabel label C t/m G (bijgewerkt 02-01-2027, WebFetch) ongewijzigd t.o.v. de vorige ronde. ASN-archief bereikbaar: nieuwste bladen Hypotheek per 1-1-2027 en Bespaar per 30-12-2026 (al verwerkt). Vista: rentelijst per 4 januari nog niet ingegaan. Overige officiële bronnen deze ronde niet opnieuw geopend. Geen rentes gewijzigd.",
+ "bron": "Zaterdag 02-01-2027 (ca. 18:00): hercontrole; hypotheekrente.nl 10 jaar (label A) en variabel label C t/m G (beide bijgewerkt 02-01-2027, WebFetch) ongewijzigd t.o.v. de vorige ronde. ASN-archief: nieuwste bladen Hypotheek per 1-1-2027 en Bespaar per 30-12-2026 (al verwerkt). Vista: rentelijst per 4 januari nog niet ingegaan. Overige officiële bronnen deze ronde niet opnieuw geopend. Geen rentes gewijzigd.",
  "periodes": [
   0,
   5,
@@ -3083,7 +3083,7 @@
   {
    "bank": "GitHub",
    "bron": "add_repo/clone",
-   "uitkomst": "02-01-2027 ca. 13:00: add_repo niet beschikbaar (ToolSearch 'select:mcp__claude-code-remote__add_repo': 'No matching deferred tools found'; 'add_repo github repository' vond het niet). Clone zonder add_repo gelukt (lezen; origin/main aad6471 van 02-01 08:30). Push: 'remote: access denied by the git proxy: daviddeweijer/rentevergelijker-data is not in this session's authorized repository set' / 'fatal: unable to access ...: The requested URL returned error: 403'. Een geplande run kan geen repository toevoegen: de taak moet opnieuw worden aangemaakt in een chat waarin de repository is toegevoegd."
+   "uitkomst": "02-01-2027 ca. 18:00: add_repo niet beschikbaar (ToolSearch 'select:mcp__claude-code-remote__add_repo': 'No matching deferred tools found'; 'add_repo github repository' vond het niet). Clone zonder add_repo gelukt (origin/main a629df3 van 02-01 13:08); GH_TOKEN ongeldig volgens gh auth status; push zie samenvatting van deze ronde."
   },
   {
    "bank": "ASN Bank",
@@ -3093,7 +3093,7 @@
   {
    "bank": "Kruiscontrole",
    "bron": "hypotheekrente.nl 10 jaar NHG/60/80/90/100 (label A, incl. huisbankkorting) en variabel label C t/m G, bijgewerkt 02-01-2027",
-   "uitkomst": "02-01 ca. 13:00 opnieuw doorgerekend (identiek aan 12:00): 10 jaar klopt op 0,01 behalve (1) Knab: bron 4,34/4,44/4,59 vs ons 4,26/4,36/4,51 (NHG/60/80), check 'deels' (geen nieuwere Knab-PDF gevonden); (2) bijBouwe Vooruit: bron NHG 4,10 / ≤60 4,39 vs ons 4,04/4,36, check 'deels'; (3) Tulp Riant NHG: bron 4,27 vs ons 4,07; tulphypotheken.nl (per 17-12-2026) geeft 4,07: officieel aangehouden. Variabel C t/m G: afwijkingen Robuust (bron 4,23 vs 3,98), Rabobank Plus (4,24 vs 4,20) en NN/NN Nieuwbouw (4,62 vs 4,40) t.o.v. hun officiële sites blijven (officieel aangehouden). Variabel label A niet opnieuw gelezen deze ronde; kortVar (Argenta, korting[A] 0,10) ongewijzigd."
+   "uitkomst": "02-01 ca. 18:00 opnieuw doorgerekend (10 jaar en variabel via WebFetch; identiek aan 17:00): 10 jaar klopt op 0,01 behalve (1) Knab: bron 4,34/4,44/4,59 vs ons 4,26/4,36/4,51 (NHG/60/80), check 'deels' (geen nieuwere Knab-PDF gevonden); (2) bijBouwe Vooruit: bron NHG 4,10 / ≤60 4,39 vs ons 4,04/4,36, check 'deels'; (3) Tulp Riant NHG: bron 4,27 vs ons 4,07; tulphypotheken.nl (per 17-12-2026) geeft 4,07: officieel aangehouden. Variabel C t/m G: afwijkingen Robuust (bron 4,23 vs 3,98), Rabobank Plus (4,24 vs 4,20) en NN/NN Nieuwbouw (4,62 vs 4,40) t.o.v. hun officiële sites blijven (officieel aangehouden). Variabel label A niet opnieuw gelezen deze ronde; kortVar (Argenta, korting[A] 0,10) ongewijzigd."
   },
   {
    "bank": "Vista Hypotheken",
